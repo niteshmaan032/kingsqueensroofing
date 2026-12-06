@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Royal Roofing Queens: homepage only (index.html). Loads after
+   css/kingsqueens.css. Sections only the homepage uses:
+
+    1. Hero: drone video behind a navy layer; two-line title, sub-line,
+       buttons, glass rating boxes left; estimate card right
+    2. Trust strip: solid royal blue band, four columns
+    3. About: copy, key points, three stat boxes, buttons | crew photo on an
+       offset blue block
+   ========================================================================== */
+
+
+/* 1. Hero --------------------------------------------------------------------
+   The sister-brand photo hero (two-line title, light-weight sub-line after a
+   short rule, glass rating boxes, estimate card right) with the drone video
+   behind its navy layer. Fills the screen under the sticky header, less a
+   sliver so the trust strip peeks in. At 1440 x 630 the whole card, submit
+   button included, is above the fold. */
+.kq-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: min(calc(100svh - var(--kq-header-h) - 3.5rem), 56rem);
+  padding-block: clamp(1.25rem, .5rem + 2.5vh, 2.75rem) clamp(2rem, 1.25rem + 2.5vh, 3.25rem);
+  background: var(--kq-navy); color: var(--kq-on-dark);
+}
+/* The poster frame doubles as the background, so a browser that holds
+   autoplay back (or a reduced-motion visitor) still sees the roof. */
+.kq-hero__media { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--kq-navy) url("../video/kq-hero-poster.jpg") center / cover no-repeat; }
+.kq-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Navy layer: heavy behind the copy, lighter towards the card, so the white
+   type stays readable over the bright underlayment in the clip. */
+.kq-hero__scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 26, 61, .5) 0%, rgba(7, 26, 61, 0) 32%),
+    linear-gradient(90deg, rgba(7, 26, 61, .92) 0%, rgba(7, 26, 61, .78) 45%, rgba(7, 26, 61, .42) 100%);
+}
+.kq-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem); gap: clamp(1.5rem, 1rem + 2.4vw, 4rem); align-items: center; }
+.kq-hero__copy { min-width: 0; max-width: 40rem; text-shadow: 0 1px 12px rgba(7, 26, 61, .45); }
+.kq-hero__title { color: #fff; font-size: clamp(2.2rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.04; letter-spacing: -.022em; }
+.kq-hero__sub { display: flex; align-items: center; gap: .9rem; margin-top: .85rem; color: #fff; font-size: clamp(1.15rem, .95rem + .55vw, 1.5rem); font-weight: 300; line-height: 1.25; }
+.kq-hero__sub::before { content: ""; width: 2.75rem; height: 2px; flex: none; background: var(--kq-blue-300); }
+.kq-hero__text { max-width: 52ch; margin-top: 1.5rem; color: var(--kq-on-dark); font-size: var(--kq-fs-lede); font-weight: 300; line-height: 1.6; text-wrap: pretty; }
+.kq-hero__actions { margin-top: 1.5rem; text-shadow: none; }
+/* Proof row: glass boxes under a hairline; the stat box has a blue edge. */
+.kq-hero__proof { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--kq-line-dark); text-shadow: none; }
+.kq-hero__proof .kq-rating {
+  min-height: 3.25rem; padding: .45rem 1rem .45rem .6rem;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 2px;
+  background: rgba(7, 26, 61, .78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff;
+}
+.kq-hero__proof .kq-rating__logo { width: 2rem; height: 2rem; padding: .2rem; border-radius: 50%; background: #fff; }
+.kq-hero__proof .kq-rating small { margin-top: .2rem; color: var(--kq-on-dark); }
+.kq-hero__stat {
+  display: flex; flex-direction: column; justify-content: center; min-height: 3.25rem; padding: .35rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .18); border-left: 3px solid var(--kq-blue-300); border-radius: 2px;
+  background: rgba(7, 26, 61, .78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; line-height: 1.1;
+}
+.kq-hero__stat strong { font-size: 1.125rem; }
+.kq-hero__stat small { margin-top: .2rem; color: var(--kq-on-dark); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.kq-hero :focus-visible { outline-color: #fff; }
+.kq-quote--hero :focus-visible { outline-color: var(--kq-blue); }
+.kq-quote--hero { position: relative; box-shadow: var(--kq-shadow-float); }
+.kq-quote--hero .kq-quote__title { text-align: center; }
+
+/* Short desktop screens (1440 x 630, 1366 x 650, 1280 x 720): tighter, so
+   the whole card stays above the fold. */
+@media (min-width: 60.01rem) and (max-height: 780px) {
+  .kq-hero { min-height: calc(100svh - var(--kq-header-h) - 1.5rem); padding-block: 1.25rem 1.5rem; }
+  .kq-hero__sub { margin-top: .5rem; }
+  .kq-hero__text { margin-top: .75rem; font-size: 1rem; }
+  .kq-hero__actions { margin-top: 1rem; }
+  .kq-hero__actions .kq-btn { min-height: 2.85rem; padding-block: .55rem; }
+  .kq-hero__proof { margin-top: 1rem; padding-top: 1rem; }
+  .kq-hero__proof .kq-rating, .kq-hero__stat { min-height: 2.85rem; }
+  .kq-quote--hero { gap: .55rem; padding: .95rem 1.2rem; }
+  .kq-quote--hero .kq-quote__title { font-size: 1.35rem; }
+  .kq-quote--hero .kq-form { gap: .55rem; }
+  .kq-quote--hero .kq-field { gap: .2rem; }
+  .kq-quote--hero .kq-field__input { min-height: 2.4rem; padding-block: .4rem; }
+  .kq-quote--hero .kq-field__input--area { min-height: 4.25rem; height: 4.25rem; }
+  .kq-quote--hero .kq-btn { min-height: 2.75rem; }
+}
+@media (max-height: 600px) and (min-width: 60.01rem) { .kq-hero { min-height: 0; } }
+
+/* Small laptops and landscape tablets: narrower card column. */
+@media (min-width: 60.01rem) and (max-width: 75rem) {
+  .kq-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); }
+}
+/* Portrait tablets and phones: copy, then the card. */
+@media (max-width: 60rem) {
+  .kq-hero { min-height: 0; }
+  .kq-hero__scrim { background: linear-gradient(180deg, rgba(7, 26, 61, .9) 0%, rgba(7, 26, 61, .84) 55%, rgba(7, 26, 61, .92) 100%); }
+  .kq-hero__inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .kq-quote--hero { width: 100%; max-width: 36rem; }
+}
+@media (max-width: 40rem) {
+  .kq-hero { padding-block: 1.5rem 2.5rem; }
+  .kq-hero__title { font-size: clamp(2.1rem, 1.6rem + 2.4vw, 2.5rem); }
+  .kq-hero__sub { font-size: 1.125rem; }
+  .kq-hero__sub::before { width: 1.75rem; }
+  .kq-hero__text { margin-top: 1rem; font-size: 1rem; }
+  .kq-hero__actions { margin-top: 1.25rem; }
+  /* Three equal boxes: Google, Yelp, 24/7. */
+  .kq-hero__proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .kq-hero__proof > * { justify-content: center; min-width: 0; }
+  .kq-hero__proof .kq-rating { gap: .35rem; padding: .35rem .4rem; }
+  .kq-hero__proof .kq-rating__logo { width: 1.4rem; height: 1.4rem; padding: .12rem; }
+  .kq-hero__proof .kq-rating strong { font-size: .875rem; }
+  .kq-hero__proof .kq-stars { font-size: .625rem; letter-spacing: 0; }
+  .kq-hero__proof small { font-size: .5625rem; letter-spacing: .06em; }
+  .kq-hero__stat { align-items: center; padding: .35rem .4rem; border-left: 1px solid rgba(255, 255, 255, .18); border-top: 3px solid var(--kq-blue-300); text-align: center; }
+  .kq-hero__stat strong { font-size: .875rem; }
+}
+/* Reduced motion: no moving video, the poster frame stays. */
+@media (prefers-reduced-motion: reduce) { .kq-hero__video { display: none; } }
+
+
+/* 2. Trust strip: solid royal blue band, four columns, thin dividers ------- */
+.kq-trust { background: var(--kq-blue); color: #fff; }
+.kq-trust__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kq-trust__item { display: flex; align-items: center; gap: .9rem; min-width: 0; padding: 1.15rem 1.5rem; }
+.kq-trust__item:first-child { padding-left: 0; }
+.kq-trust__item + .kq-trust__item { border-left: 1px solid rgba(255, 255, 255, .24); }
+.kq-trust__ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid rgba(255, 255, 255, .85); border-radius: 50%; }
+.kq-trust__ico svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kq-trust strong { display: block; color: #fff; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.kq-trust__item div span { display: block; margin-top: .1rem; color: #DCE6FB; font-size: .875rem; line-height: 1.4; }
+@media (max-width: 64rem) {
+  .kq-trust__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kq-trust__item:nth-child(3) { padding-left: 0; border-left: 0; }
+  .kq-trust__item:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, .24); }
+}
+@media (max-width: 40rem) {
+  .kq-trust__item { flex-direction: column; align-items: flex-start; gap: .55rem; padding: 1rem 0 1rem .9rem; }
+  .kq-trust__item:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .kq-trust__item:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, .24); }
+  .kq-trust__ico { width: 2.4rem; height: 2.4rem; }
+  .kq-trust strong { font-size: .9375rem; }
+  .kq-trust__item div span { font-size: .8125rem; }
+}
+
+
+/* 3. About: copy left | photo right on an offset blue block ---------------- */
+.kq-about__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: stretch; }
+.kq-about__copy { min-width: 0; }
+.kq-about__lede { margin-top: 1rem; color: var(--kq-navy); font-size: 1.125rem; line-height: 1.6; }
+.kq-about__text { margin-top: .75rem; color: var(--kq-text); line-height: 1.65; }
+.kq-about__points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.kq-about__points li { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; }
+.kq-about__points .kq-ico { width: 2.5rem; height: 2.5rem; }
+.kq-about__points .kq-ico svg { width: 1.1rem; height: 1.1rem; }
+.kq-about__points strong { display: block; color: var(--kq-navy); font-size: 1rem; line-height: 1.3; }
+.kq-about__points span:not(.kq-ico) { display: block; margin-top: .15rem; color: var(--kq-text); font-size: .875rem; line-height: 1.45; }
+.kq-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.75rem; }
+.kq-stats li { min-width: 0; padding: 1rem 1.1rem; border: 1px solid var(--kq-line); border-top: 3px solid var(--kq-blue); border-radius: var(--kq-radius); background: #fff; }
+.kq-stats strong { display: block; color: var(--kq-navy); font-size: clamp(1.4rem, 1.1rem + .8vw, 1.85rem); line-height: 1.1; letter-spacing: -.02em; }
+.kq-stats strong span { color: var(--kq-star); font-size: .7em; vertical-align: .12em; }
+.kq-stats li > span { display: block; margin-top: .3rem; color: var(--kq-text); font-size: .8125rem; line-height: 1.35; }
+.kq-about .kq-actions { margin-top: 1.75rem; }
+.kq-about__media { position: relative; min-width: 0; min-height: 26rem; padding: 0 16px 16px 0; }
+.kq-about__media::before { content: ""; position: absolute; inset: 16px 0 0 16px; background: var(--kq-blue); }
+.kq-about__frame { position: absolute; inset: 0 16px 16px 0; overflow: hidden; margin: 0; background: var(--kq-navy); }
+.kq-about__frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+@media (max-width: 60rem) {
+  .kq-about__inner { grid-template-columns: minmax(0, 1fr); }
+  .kq-about__media { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 40rem) {
+  .kq-about__points { grid-template-columns: minmax(0, 1fr); }
+  .kq-stats { gap: .5rem; }
+  .kq-stats li { padding: .8rem .7rem; }
+  .kq-stats li > span { font-size: .75rem; }
+}

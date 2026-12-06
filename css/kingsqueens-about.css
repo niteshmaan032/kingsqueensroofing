@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Royal Roofing Queens: About Us page (about-us.html)
+   Loads after css/kingsqueens.css and only adds page blocks, prefix kq-ab-.
+   Tokens, buttons, heads, the CTA banner, reviews, header and footer all
+   come from the kit. Body copy is black (--kq-text), never grey.
+
+   CONTENTS
+     1. Hero (light ground, copy left, crew photo on an offset blue block)
+     2. Who we are (photo collage + story + facts)
+     3. Built for Queens (two panels + photo)
+     4. Our approach (navy: tall photo + four numbered points)
+     5. Services (compact link tiles)
+     6. Why choose us (four points + photo)
+     7. Areas we serve (service-area card + neighborhoods)
+     8. Short desktop screens (1366 x 650)
+     9. Responsive
+   ========================================================================== */
+
+/* 1. Hero ------------------------------------------------------------------
+   Light ground (sky fading to white), breadcrumb, kicker, two-line H1, lede,
+   Estimate + Call, then three facts between hairlines. The crew photo sits
+   on a solid blue block offset bottom left. The header is sticky, so no
+   top offset. */
+.kq-ab-hero {
+  position: relative; overflow: hidden;
+  padding-block: clamp(1.25rem, .5rem + 2.2vh, 2.5rem) clamp(1.5rem, .75rem + 2.2vh, 2.75rem);
+  border-bottom: 1px solid var(--kq-line);
+  background: linear-gradient(180deg, var(--kq-sky) 0%, #fff 100%);
+}
+.kq-ab-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 1rem + 2.4vw, 4rem); align-items: center; }
+.kq-ab-hero__copy { min-width: 0; }
+.kq-ab-hero .kq-crumbs { margin-bottom: 1.5rem; }
+.kq-ab-hero .kq-crumbs li { color: var(--kq-text); }
+.kq-ab-hero .kq-crumbs li + li::before { color: var(--kq-line-strong); }
+.kq-ab-hero .kq-crumbs a { color: var(--kq-navy); font-weight: 700; }
+.kq-ab-hero h1 { font-size: clamp(2.2rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.06; letter-spacing: -.022em; }
+.kq-ab-hero__lede { max-width: 54ch; margin-top: 1rem; color: var(--kq-text); font-size: var(--kq-fs-lede); line-height: 1.6; text-wrap: pretty; }
+.kq-ab-hero__actions { margin-top: 1.5rem; }
+.kq-ab-hero__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; border-block: 1px solid var(--kq-line); }
+.kq-ab-hero__facts li { min-width: 0; padding: .8rem 1rem; }
+.kq-ab-hero__facts li:first-child { padding-left: 0; }
+.kq-ab-hero__facts li + li { border-left: 1px solid var(--kq-line); }
+.kq-ab-hero__facts strong { display: block; color: var(--kq-navy); font-size: 1rem; line-height: 1.3; }
+.kq-ab-hero__facts span { display: block; margin-top: .15rem; color: var(--kq-text); font-size: var(--kq-fs-xs); line-height: 1.4; }
+
+.kq-ab-hero__media { position: relative; z-index: 0; min-width: 0; margin: 0 0 .75rem .75rem; }
+/* Solid blue block offset behind the photo (no pattern). */
+.kq-ab-hero__media::before { content: ""; position: absolute; z-index: -1; left: -.75rem; bottom: -.75rem; width: 42%; height: 46%; background: var(--kq-blue); }
+.kq-ab-hero__media img {
+  width: 100%; height: clamp(17rem, calc(100svh - var(--kq-header-h) - 12rem), 31rem);
+  object-fit: cover; object-position: 50% 42%; border-radius: var(--kq-leaf); box-shadow: var(--kq-shadow-card);
+}
+.kq-ab-hero__media figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .4rem .75rem; border-radius: var(--kq-radius); background: var(--kq-navy); color: #fff; font-size: var(--kq-fs-xs); font-weight: 700; line-height: 1.3; }
+
+
+/* 2. Who we are -------------------------------------------------------------
+   Collage: one tall photo plus two stacked, all with the leaf corner. */
+.kq-ab-story__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); align-items: center; }
+.kq-ab-collage { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: repeat(2, clamp(10.5rem, 25vh, 13.5rem)); gap: .85rem; }
+.kq-ab-collage figure { position: relative; overflow: hidden; border-radius: var(--kq-leaf); background: var(--kq-sky); }
+.kq-ab-collage img { width: 100%; height: 100%; object-fit: cover; }
+.kq-ab-collage__main { grid-row: span 2; }
+.kq-ab-collage__main img { object-position: 42% 50%; }
+.kq-ab-collage__main::after { content: ""; position: absolute; left: 0; bottom: 0; width: 4.5rem; height: 4px; background: var(--kq-blue); }
+.kq-ab-story__text { max-width: 64ch; margin-top: .75rem; color: var(--kq-text); }
+
+.kq-ab-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.kq-ab-facts div { padding: .15rem 0 .15rem .9rem; border-left: 3px solid var(--kq-blue); }
+.kq-ab-facts dt { color: var(--kq-navy); font-size: clamp(1.25rem, 1.05rem + .5vw, 1.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
+.kq-ab-facts dd { margin: .3rem 0 0; text-wrap: balance; color: var(--kq-text); font-size: var(--kq-fs-xs); font-weight: 500; line-height: 1.4; }
+
+
+/* 3. Built for Queens ---------------------------------------------------------
+   Two equal white panels (weather, building types) and a photo, all the
+   same height. Every row is one bold line plus one line of text. */
+.kq-ab-built__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.kq-ab-panel { display: flex; flex-direction: column; min-width: 0; padding: 1.15rem 1.35rem .5rem; border: 1px solid var(--kq-line); border-top: 3px solid var(--kq-blue); border-radius: var(--kq-leaf); background: #fff; }
+.kq-ab-panel__title { padding-bottom: .65rem; color: var(--kq-navy); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; }
+.kq-ab-rows { display: grid; flex: 1; align-content: space-between; }
+.kq-ab-rows li { display: flex; align-items: center; gap: .85rem; padding: .7rem 0; border-top: 1px solid var(--kq-line); }
+.kq-ab-rows .kq-ico { width: 2.5rem; height: 2.5rem; }
+.kq-ab-rows .kq-ico svg { width: 1.15rem; height: 1.15rem; }
+.kq-ab-rows strong { display: block; color: var(--kq-navy); font-size: 1rem; line-height: 1.3; }
+.kq-ab-rows span:not(.kq-ico) { display: block; margin-top: .1rem; color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.45; }
+
+.kq-ab-built__media { position: relative; min-height: 18rem; overflow: hidden; border-radius: var(--kq-leaf); background: var(--kq-navy); }
+.kq-ab-built__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; }
+.kq-ab-built__media figcaption {
+  position: absolute; inset: auto 0 0 0;
+  padding: 2.75rem 1.25rem 1.1rem;
+  background: linear-gradient(180deg, rgba(7, 26, 61, 0), rgba(7, 26, 61, .82) 45%, rgba(7, 26, 61, .94));
+  color: #fff; font-size: var(--kq-fs-small); font-weight: 700; line-height: 1.45;
+}
+.kq-ab-built__media::after { content: ""; position: absolute; left: 0; bottom: 0; width: 4.5rem; height: 4px; background: var(--kq-blue-400); }
+
+
+/* 4. Our approach -------------------------------------------------------------
+   Navy section: tall photo on the left, four numbered points in a 2 x 2 grid,
+   a note line, then Estimate + Call. */
+.kq-ab-approach__inner { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); align-items: stretch; }
+.kq-ab-approach__media { position: relative; overflow: hidden; min-height: 22rem; border-radius: var(--kq-leaf); background: var(--kq-navy-700); }
+.kq-ab-approach__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; }
+.kq-ab-approach__copy { align-self: center; min-width: 0; }
+.kq-ab-approach .kq-title { color: #fff; }
+.kq-ab-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-top: 1.5rem; }
+.kq-ab-steps li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--kq-line-dark); }
+.kq-ab-steps__num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 2.75rem; height: 2.5rem; border-radius: 10px 3px 10px 3px; background: var(--kq-blue-400); color: #fff;
+  font-size: .9375rem; font-weight: 700; letter-spacing: .02em; line-height: 1;
+}
+.kq-ab-steps h3 { color: #fff; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.005em; }
+.kq-ab-steps p { margin-top: .25rem; color: var(--kq-on-dark); font-size: var(--kq-fs-small); line-height: 1.5; }
+.kq-ab-approach__note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--kq-line-dark); color: var(--kq-blue-300); font-size: var(--kq-fs-small); font-weight: 700; line-height: 1.45; }
+.kq-ab-approach__actions { margin-top: 1.5rem; }
+
+
+/* 5. Services: compact link tiles (3 x 2) ------------------------------------ */
+.kq-ab-svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.kq-ab-svc li { display: flex; min-width: 0; }
+.kq-ab-svc__link {
+  display: flex; align-items: center; gap: 1rem; width: 100%;
+  padding: 1.05rem 1.15rem; border: 1px solid var(--kq-line); border-left: 3px solid var(--kq-line-strong); border-radius: var(--kq-leaf);
+  background: #fff; color: inherit; text-decoration: none;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.kq-ab-svc__body { display: block; flex: 1; min-width: 0; }
+.kq-ab-svc__body strong { display: block; color: var(--kq-navy); font-size: 1.0625rem; line-height: 1.3; }
+.kq-ab-svc__body span { display: block; margin-top: .15rem; color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.45; }
+.kq-ab-svc__arrow { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: var(--kq-blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.kq-ab-svc__link:hover, .kq-ab-svc__link:focus-visible { border-color: var(--kq-blue-100); border-left-color: var(--kq-blue); background: var(--kq-sky); box-shadow: var(--kq-shadow-sm); }
+.kq-ab-svc__link:hover strong { color: var(--kq-blue); }
+.kq-ab-svc__link:hover .kq-ab-svc__arrow { transform: translateX(3px); }
+
+
+/* 6. Why choose us --------------------------------------------------------- */
+.kq-ab-why__inner { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); align-items: stretch; }
+.kq-ab-why__main { min-width: 0; }
+.kq-ab-why__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1rem; }
+.kq-ab-point { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: .25rem 1rem; min-width: 0; padding: 1.15rem 1.25rem; border: 1px solid var(--kq-line); border-radius: var(--kq-leaf); background: #fff; }
+.kq-ab-point .kq-ico { grid-row: span 2; }
+.kq-ab-point h3 { align-self: center; font-size: var(--kq-fs-h3); letter-spacing: -.012em; }
+.kq-ab-point p { color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.55; }
+.kq-ab-why__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.kq-ab-why__media { position: relative; min-height: 20rem; overflow: hidden; border-radius: var(--kq-leaf); background: var(--kq-navy); }
+.kq-ab-why__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.kq-ab-why__media figcaption {
+  position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
+  display: grid; gap: .15rem; padding: .8rem 1rem;
+  border-left: 4px solid var(--kq-blue); border-radius: var(--kq-radius); background: #fff; box-shadow: var(--kq-shadow-card);
+  color: var(--kq-text); font-size: var(--kq-fs-xs); line-height: 1.4;
+}
+.kq-ab-why__media figcaption strong { color: var(--kq-navy); font-size: 1.125rem; line-height: 1.2; }
+
+
+/* 7. Areas we serve ---------------------------------------------------------
+   No street address: the card shows the service area and hours instead. */
+.kq-ab-areas__inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); align-items: center; }
+.kq-ab-area { display: flex; align-items: flex-start; gap: 1rem; margin-top: 1.5rem; padding: 1rem 1.15rem .35rem; border: 1px solid var(--kq-line); border-left: 4px solid var(--kq-blue); border-radius: var(--kq-radius); background: var(--kq-pale); }
+.kq-ab-area__label { color: var(--kq-navy); font-size: .6875rem; font-weight: 700; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
+.kq-ab-area__value { margin-top: .2rem; color: var(--kq-navy); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+.kq-ab-area__hours { color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.4; }
+
+.kq-ab-areas__main { min-width: 0; }
+.kq-ab-hoods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.kq-ab-hoods li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .1rem .65rem;
+  padding: .95rem 1.1rem; border: 1px solid var(--kq-blue-100); border-radius: var(--kq-leaf); background: var(--kq-sky);
+}
+.kq-ab-hoods svg { grid-row: span 2; width: 1.35rem; height: 1.35rem; fill: none; stroke: var(--kq-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kq-ab-hoods strong { color: var(--kq-navy); font-size: 1.125rem; line-height: 1.25; }
+.kq-ab-hoods span { color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.4; }
+.kq-ab-also { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--kq-line); }
+.kq-ab-also__label { margin-bottom: .6rem; color: var(--kq-navy); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; }
+.kq-ab-also__list { display: flex; flex-wrap: wrap; gap: .4rem; }
+.kq-ab-also__list li { padding: .3rem .7rem; border: 1px solid var(--kq-line); border-radius: 999px; background: #fff; color: var(--kq-navy); font-size: var(--kq-fs-xs); font-weight: 500; line-height: 1.35; white-space: nowrap; }
+
+
+/* 8. Short desktop screens (e.g. 1366 x 650) ------------------------------
+   The hero and the taller sections tighten to stay on one screen. */
+@media (min-width: 60.01rem) and (max-height: 780px) {
+  .kq-ab-hero .kq-crumbs { margin-bottom: .75rem; }
+  .kq-ab-hero .kq-kicker { margin-bottom: .5rem; }
+  .kq-ab-hero__lede { margin-top: .75rem; font-size: 1rem; }
+  .kq-ab-hero__actions { margin-top: 1rem; }
+  .kq-ab-hero__facts { margin-top: 1.1rem; }
+  .kq-ab-hero__facts li { padding-block: .6rem; }
+  .kq-ab-collage { grid-template-rows: repeat(2, 10rem); }
+  .kq-ab-story__text { margin-top: .5rem; }
+  .kq-ab-facts { margin-top: 1rem; }
+  .kq-ab-panel { padding-top: .9rem; }
+  .kq-ab-panel__title { padding-bottom: .4rem; }
+  .kq-ab-rows li { padding: .5rem 0; }
+  .kq-ab-rows .kq-ico { width: 2.25rem; height: 2.25rem; }
+  .kq-ab-built__media { min-height: 0; }
+  .kq-ab-approach__media { min-height: 0; }
+  .kq-ab-steps { margin-top: 1rem; }
+  .kq-ab-steps li { padding: .75rem 0; }
+  .kq-ab-approach__note { margin-top: .5rem; padding-top: .75rem; }
+  .kq-ab-point { padding: .95rem 1.1rem; }
+  .kq-ab-why__media { min-height: 0; }
+  .kq-ab-area { margin-top: 1rem; }
+  .kq-ab-hoods li { padding: .75rem 1rem; }
+}
+
+
+/* 9. Responsive -------------------------------------------------------------- */
+@media (max-width: 75rem) {
+  .kq-ab-built__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kq-ab-built__media { grid-column: 1 / -1; min-height: 0; aspect-ratio: 21 / 8; }
+  .kq-ab-svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kq-ab-why__inner { grid-template-columns: minmax(0, 1fr); }
+  .kq-ab-why__media { min-height: 0; aspect-ratio: 21 / 8; }
+  .kq-ab-areas__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 60rem) {
+  .kq-ab-hero__inner { grid-template-columns: minmax(0, 1fr); }
+  /* The photo leads on tablets and phones. */
+  .kq-ab-hero__media { order: -1; max-width: 40rem; }
+  .kq-ab-hero__media img { height: auto; aspect-ratio: 16 / 9; }
+  .kq-ab-story__inner { grid-template-columns: minmax(0, 1fr); }
+  .kq-ab-collage { grid-template-rows: repeat(2, clamp(8rem, 24vw, 12rem)); }
+  .kq-ab-approach__inner { grid-template-columns: minmax(0, 1fr); }
+  .kq-ab-approach__media { min-height: 0; aspect-ratio: 16 / 9; }
+  .kq-ab-approach__media img { object-position: 50% 8%; }
+}
+
+@media (max-width: 40rem) {
+  .kq-ab-hero .kq-crumbs { margin-bottom: .75rem; }
+  .kq-ab-hero__facts { grid-template-columns: minmax(0, 1fr); }
+  .kq-ab-hero__facts li, .kq-ab-hero__facts li:first-child { padding: .6rem 0; }
+  .kq-ab-hero__facts li + li { border-left: 0; border-top: 1px solid var(--kq-line); }
+
+  .kq-ab-collage { grid-template-rows: repeat(2, 7.5rem); gap: .6rem; }
+  .kq-ab-facts { gap: .6rem; }
+  .kq-ab-facts div { padding-left: .6rem; }
+  .kq-ab-facts dt { font-size: 1.0625rem; }
+
+  .kq-ab-built__grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .kq-ab-built__media { aspect-ratio: 16 / 9; }
+  .kq-ab-panel { padding-inline: 1.1rem; }
+
+  .kq-ab-steps { grid-template-columns: minmax(0, 1fr); }
+
+  .kq-ab-svc { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .kq-ab-svc__link { padding: .85rem 1rem; gap: .85rem; }
+
+  .kq-ab-point { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .kq-ab-point .kq-ico { grid-row: auto; }
+  .kq-ab-why__actions .kq-btn { flex: 1 1 100%; }
+  .kq-ab-why__media { aspect-ratio: 4 / 3; }
+
+  .kq-ab-hoods { gap: .6rem; }
+  .kq-ab-hoods li { grid-template-columns: minmax(0, 1fr); padding: .75rem .85rem; }
+  .kq-ab-hoods svg { display: none; }
+  .kq-ab-hoods strong { font-size: 1rem; }
+  .kq-ab-hoods span { font-size: var(--kq-fs-xs); }
+}

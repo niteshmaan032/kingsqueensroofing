@@ -1,0 +1,916 @@
+/* ==========================================================================
+   Royal Roofing Queens: shared kit (every page)
+   Prefix kq-. Helvetica Neue (300/500/700). Royal blue #0036AC + deep navy
+   #071A3D + black body text. No orange, no yellow, no pattern backgrounds.
+
+   Every block below is a port of an approved sister-brand section (source
+   map in BUILD-NOTES.md, not published). Only colours, logo, photos and copy
+   changed; spacing and proportions are the source's. Behaviour (dropdown,
+   drawer, forms, FAQ, pager, swipe rows) lives in js/kingsqueens.js.
+
+    1. Fonts and tokens
+    2. Base and helpers
+    3. Section shells, kicker, title, lede, heads
+    4. Buttons
+    5. Small parts: icon chip, checks, tags, text link, rating marks, crumbs
+    6. Quote form card + thank-you
+    7. Swipe rows on phones
+    8. Header + Services mega dropdown
+    9. Drawer (phones and tablets)
+   10. Cards (leaf shape)
+   11. FAQ, boxed items (two-column or one)
+   12. FAQ, ruled list + "Still have questions?" bar
+   13. Service photo tiles
+   14. Flat vs. shingle comparison table
+   15. Building types (line drawings)
+   16. CTA banner on a photo
+   17. Projects mosaic
+   18. Areas + compass map grid
+   19. Reviews: badges + Trustindex slot + Google fallback card
+   20. Contact: detail tiles + map | form card
+   21. Detail rows (call / area / hours)
+   22. Inner page hero + breadcrumb
+   23. Pager (Prev 1 2 3 Next)
+   24. Footer
+   25. Reduced motion
+   ========================================================================== */
+
+
+/* 1. Fonts and tokens ------------------------------------------------------ */
+@font-face { font-family: 'Helvetica Neue'; src: url('../fonts/HelveticaNeueLight.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Helvetica Neue'; src: url('../fonts/HelveticaNeueMedium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Helvetica Neue'; src: url('../fonts/HelveticaNeueBold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --kq-blue: #0036AC;          /* royal blue: call buttons, strip, kickers, icons */
+  --kq-blue-700: #002A86;      /* darker blue: hover, pressed */
+  --kq-blue-400: #2F5BD3;      /* decorative rules on navy (never body text) */
+  --kq-blue-300: #8EAEFF;      /* blue words and icons on navy (8:1) */
+  --kq-blue-100: #D3DFF8;      /* chip borders, line-drawing fills */
+  --kq-sky: #EEF3FC;           /* light blue section + hover wash */
+  --kq-pale: #F5F7FA;          /* pale grey section */
+  --kq-navy: #071A3D;          /* headings, dark panels, footer */
+  --kq-navy-700: #0D2A5E;      /* raised surface on navy */
+  --kq-ink: #0B0F14;           /* body copy: black, never grey (Sean, Nov 27) */
+  --kq-text: #0B0F14;
+  --kq-line: rgba(7, 26, 61, .13);
+  --kq-line-strong: rgba(7, 26, 61, .26);
+  --kq-line-dark: rgba(255, 255, 255, .16);
+  --kq-field: #F8FAFD;
+  --kq-field-line: #C9D3E3;
+  --kq-on-dark: #E3EAF8;       /* copy on navy */
+  --kq-star: #F5A623;
+  --kq-error: #B42318;
+
+  --kq-font: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --kq-fs-h2: clamp(1.65rem, 1.2rem + 1.35vw, 2.4rem);
+  --kq-fs-h3: clamp(1.125rem, 1rem + .35vw, 1.3rem);
+  --kq-fs-lede: clamp(1rem, .95rem + .2vw, 1.125rem);
+  --kq-fs-small: .9375rem;
+  --kq-fs-xs: .8125rem;
+  --kq-fs-label: .75rem;
+
+  --kq-max: 92rem;                                   /* same container as the other sites */
+  --kq-edge: clamp(1.25rem, 4vw, 4.375rem);
+  --kq-pad: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);    /* section padding (Sean: tight) */
+  --kq-head-gap: 1.5rem;
+  --kq-nav-h: 6.25rem;                               /* white bar: 100 / 92 / 76px */
+  --kq-header-h: calc(var(--kq-nav-h) + 4px);        /* + 4px blue strip */
+
+  --kq-radius: 4px;                                  /* buttons, inputs, chips */
+  --kq-leaf: 16px 4px 16px 4px;                      /* cards and photos: two big corners */
+  --kq-shadow-sm: 0 2px 10px rgba(7, 26, 61, .06);
+  --kq-shadow-card: 0 14px 36px rgba(7, 26, 61, .10);
+  --kq-shadow-float: 0 24px 60px rgba(7, 26, 61, .24);
+  --kq-shadow-menu: 0 18px 44px rgba(7, 26, 61, .18);
+}
+@media (max-width: 88rem) { :root { --kq-nav-h: 5.75rem; } }
+@media (max-width: 48rem) { :root { --kq-nav-h: 4.75rem; } }
+@media (max-width: 40rem) { :root { --kq-head-gap: 1.25rem; } }
+
+
+/* 2. Base and helpers ------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+section[id], [id="hero-form"], [id="contact-form"] { scroll-margin-top: calc(var(--kq-header-h) + .75rem); }
+body {
+  margin: 0;
+  font-family: var(--kq-font); font-size: 1rem; font-weight: 500; line-height: 1.6;
+  color: var(--kq-text); background: #fff;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img, video, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+svg { display: inline-block; }
+h1, h2, h3, h4 { margin: 0; color: var(--kq-navy); font-weight: 700; line-height: 1.18; text-wrap: balance; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure, blockquote, dl, dd { margin: 0; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--kq-blue); outline-offset: 3px; }
+svg use { pointer-events: none; }
+
+.kq-skip { position: absolute; left: -999px; top: 0; z-index: 200; padding: .5rem 1rem; background: var(--kq-navy); color: #fff; }
+.kq-skip:focus { left: 1rem; top: 1rem; }
+.kq-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Phone numbers never wrap. */
+.kq-tel, a[href^="tel:"] { white-space: nowrap; }
+
+.kq-container { width: 100%; max-width: var(--kq-max); margin-inline: auto; padding-inline: var(--kq-edge); }
+.kq-accent { color: var(--kq-blue); }
+
+
+/* 3. Section shells and heads ----------------------------------------------
+   <section class="kq-section kq-section--white|--pale|--sky|--navy">
+   <div class="kq-head [kq-head--split|kq-head--center]">
+     <div><p class="kq-kicker">Eyebrow</p><h2 class="kq-title">Title</h2></div>
+     <p class="kq-lede">Lede</p>
+   </div> */
+.kq-section { padding-block: var(--kq-pad); background: #fff; }
+.kq-section--white { background: #fff; }
+.kq-section--pale { background: var(--kq-pale); }
+.kq-section--sky { background: var(--kq-sky); }
+.kq-section--navy { background: var(--kq-navy); color: var(--kq-on-dark); }
+.kq-section--navy h2, .kq-section--navy h3 { color: #fff; }
+.kq-section--navy .kq-lede { color: var(--kq-on-dark); }
+
+.kq-head { margin-bottom: var(--kq-head-gap); }
+.kq-head--center { text-align: center; }
+.kq-head--center .kq-title, .kq-head--center .kq-lede { margin-inline: auto; }
+.kq-head--center .kq-kicker { justify-content: center; }
+.kq-head--split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1rem 3rem; align-items: end; }
+.kq-head--split .kq-lede { margin-top: 0; justify-self: end; max-width: 54ch; }
+.kq-head__aside { justify-self: end; display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 75rem) {
+  .kq-head--split { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .kq-head--split .kq-lede, .kq-head__aside { justify-self: start; }
+}
+
+/* Kicker: a short blue rule, then small uppercase words. */
+.kq-kicker {
+  display: flex; align-items: center; gap: .65rem; margin-bottom: .75rem;
+  color: var(--kq-blue); font-size: var(--kq-fs-label); font-weight: 700; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase;
+}
+.kq-kicker::before { content: ""; width: 1.75rem; height: 3px; flex: none; border-radius: 2px; background: var(--kq-blue); }
+.kq-kicker--light { color: var(--kq-blue-300); }
+.kq-kicker--light::before { background: var(--kq-blue-300); }
+
+.kq-title { max-width: 30ch; font-size: var(--kq-fs-h2); letter-spacing: -.022em; }
+.kq-lede { max-width: 64ch; margin-top: .75rem; color: var(--kq-text); font-size: var(--kq-fs-lede); line-height: 1.6; text-wrap: pretty; }
+
+
+/* 4. Buttons ----------------------------------------------------------------
+   Sister-brand shape: 50px tall, 4px corners, 2px border, bold, colour fade
+   on hover (no sweep). Call buttons are blue with white text, always say
+   "Call", and sit on the RIGHT of a pair, the same size as the estimate
+   button beside it.
+     .kq-btn--call / --blue   blue, hover navy (white on dark surfaces)
+     .kq-btn--navy            navy, hover blue (estimate on light)
+     .kq-btn--white           white, hover blue (estimate on dark)
+     .kq-btn--outline         navy outline (secondary, e.g. See All FAQs)
+     .kq-btn--ghost           white outline on dark
+     .kq-btn--sm / --block    compact / full width                          */
+.kq-btn {
+  --c: var(--kq-blue); --c-ink: #fff;            /* resting fill + text */
+  --h: var(--kq-navy); --h-ink: #fff;            /* hover fill + text */
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 3.125rem; margin: 0; padding: .7rem 1.6rem;
+  border: 2px solid var(--c); border-radius: var(--kq-radius); background: var(--c); color: var(--c-ink);
+  font-family: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.kq-btn:hover, .kq-btn:focus-visible { background: var(--h); border-color: var(--h); color: var(--h-ink); }
+.kq-btn:active { transform: translateY(1px); }
+.kq-btn__icon { width: 1.05rem; height: 1.05rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.kq-btn--call, .kq-btn--blue { --c: var(--kq-blue); --c-ink: #fff; --h: var(--kq-navy); --h-ink: #fff; }
+.kq-btn--navy { --c: var(--kq-navy); --c-ink: #fff; --h: var(--kq-blue); --h-ink: #fff; }
+.kq-btn--white { --c: #fff; --c-ink: var(--kq-navy); --h: var(--kq-blue); --h-ink: #fff; }
+.kq-btn--outline { --c: var(--kq-navy); --c-ink: var(--kq-navy); --h: var(--kq-navy); --h-ink: #fff; background: transparent; }
+.kq-btn--ghost { --c: rgba(255, 255, 255, .8); --c-ink: #fff; --h: #fff; --h-ink: var(--kq-navy); background: transparent; }
+/* On navy or blue surfaces the call button turns white on hover, never navy. */
+:is(.kq-hero, .kq-cta, .kq-phero, .kq-section--navy, .kq-faqmore, .kq-footer, .kq-trust) .kq-btn--call,
+:is(.kq-hero, .kq-cta, .kq-phero, .kq-section--navy, .kq-faqmore, .kq-footer, .kq-trust) .kq-btn--blue { --h: #fff; --h-ink: var(--kq-navy); }
+.kq-btn--sm { min-height: 2.75rem; padding: .55rem 1.1rem; font-size: 1rem; }
+.kq-btn--block { display: flex; width: 100%; }
+
+.kq-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.kq-actions--center { justify-content: center; }
+/* Estimate + Call pair: both the same size (Sean), call on the right;
+   stacked full width on phones. */
+.kq-actions.kq-actions--pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; max-width: 100%; }
+.kq-actions--center.kq-actions--pair { margin-inline: auto; }
+@media (max-width: 40rem) { .kq-actions.kq-actions--pair { grid-auto-flow: row; width: 100%; } }
+
+
+/* 5. Small parts ------------------------------------------------------------ */
+/* Icon chip: <span class="kq-ico"><svg><use href="#kq-i-roof"/></svg></span> */
+.kq-ico {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--kq-sky); color: var(--kq-blue); box-shadow: inset 0 0 0 1px var(--kq-blue-100);
+}
+.kq-ico svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kq-ico--dark { background: rgba(255, 255, 255, .08); color: var(--kq-blue-300); box-shadow: inset 0 0 0 1px var(--kq-line-dark); }
+.kq-ico--solid { background: var(--kq-blue); color: #fff; box-shadow: none; }
+
+/* Check list: <ul class="kq-checks"><li><svg><use href="#kq-i-check"/></svg>Text</li></ul> */
+.kq-checks { display: grid; gap: .5rem; }
+.kq-checks li { display: flex; align-items: flex-start; gap: .55rem; color: var(--kq-navy); font-weight: 500; }
+.kq-checks svg { width: 1.1rem; height: 1.1rem; flex: none; margin-top: .25rem; fill: none; stroke: var(--kq-blue); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Tags: <ul class="kq-tags"><li>EPDM</li></ul> */
+.kq-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.kq-tags li { padding: .2rem .55rem; border: 1px solid var(--kq-line); border-radius: var(--kq-radius); background: #fff; color: var(--kq-navy); font-size: var(--kq-fs-xs); font-weight: 500; line-height: 1.4; white-space: nowrap; }
+
+/* Text link with arrow: <a class="kq-link">Label <svg><use href="#kq-i-arrow"/></svg></a> */
+.kq-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; color: var(--kq-navy); font-weight: 700; text-decoration: none; }
+.kq-link svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--kq-blue); stroke-width: 2.2; transition: transform .2s; }
+.kq-link:hover { color: var(--kq-blue); }
+.kq-link:hover svg { transform: translateX(3px); }
+
+/* Rating marks: [logo] 5.0 ★★★★★ / GOOGLE RATING. White card with a blue
+   underline; --dark is see-through with a hairline. Never a review count.
+   <li class="kq-rating"><svg class="kq-rating__logo" role="img" aria-label="Google"><use href="#kq-i-google"/></svg><span><strong>5.0</strong> <span class="kq-stars" aria-label="5 out of 5 stars">★★★★★</span><small>Google rating</small></span></li> */
+.kq-stars { color: var(--kq-star); font-size: .875rem; letter-spacing: .05em; }
+.kq-rating {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 3.25rem; padding: .4rem .9rem .4rem .6rem;
+  border: 1px solid var(--kq-line); border-bottom: 3px solid var(--kq-blue); border-radius: var(--kq-radius);
+  background: #fff; color: var(--kq-navy); line-height: 1.1;
+}
+.kq-rating__logo { flex: none; width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.kq-rating strong { font-size: 1.125rem; font-weight: 700; }
+.kq-rating small { display: block; margin-top: .15rem; color: var(--kq-navy); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.kq-rating--dark { border: 1px solid var(--kq-line-dark); border-radius: 10px; background: rgba(255, 255, 255, .08); color: #fff; }
+.kq-rating--dark small { color: var(--kq-on-dark); }
+
+/* Breadcrumb (on the navy inner page hero):
+   <nav class="kq-crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">FAQ</li></ol></nav> */
+.kq-crumbs ol { display: flex; flex-wrap: wrap; gap: .35rem; font-size: var(--kq-fs-xs); font-weight: 500; }
+.kq-crumbs li { display: flex; align-items: center; gap: .35rem; color: var(--kq-on-dark); }
+.kq-crumbs li + li::before { content: "/"; color: rgba(255, 255, 255, .45); }
+.kq-crumbs a { color: #fff; text-decoration: none; }
+.kq-crumbs a:hover, .kq-crumbs a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+
+
+/* 6. Quote form card --------------------------------------------------------
+   White card, 4px blue top edge. Markup in BUILD-NOTES.md; js validates every
+   form[data-kq-form] and swaps it for [data-kq-form-done] in the same card. */
+.kq-quote {
+  display: grid; gap: .8rem; padding: clamp(1.15rem, .9rem + .8vw, 1.6rem);
+  border: 1px solid var(--kq-line); border-top: 4px solid var(--kq-blue); border-radius: var(--kq-radius);
+  background: #fff; color: var(--kq-text); box-shadow: var(--kq-shadow-card);
+}
+.kq-quote__title { color: var(--kq-navy); font-size: clamp(1.35rem, 1.15rem + .5vw, 1.6rem); letter-spacing: -.015em; }
+.kq-quote__sub { margin-top: -.45rem; color: var(--kq-text); font-size: var(--kq-fs-small); }
+.kq-form { display: grid; gap: .8rem; }
+.kq-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+.kq-field { display: grid; gap: .3rem; min-width: 0; }
+.kq-field__label { color: var(--kq-navy); font-size: .6875rem; font-weight: 700; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
+.kq-field__input {
+  width: 100%; min-height: 2.75rem; padding: .6rem .8rem;
+  border: 1px solid var(--kq-field-line); border-radius: var(--kq-radius); background: var(--kq-field);
+  color: var(--kq-text); font: inherit; font-size: 1rem; font-weight: 500;
+  transition: border-color .15s, background-color .15s;
+}
+.kq-field__input--area { min-height: 6rem; height: 6rem; resize: vertical; line-height: 1.45; }
+.kq-field__input:hover { border-color: #8C96A8; }
+.kq-field__input:focus { outline: 2px solid var(--kq-navy); outline-offset: 0; border-color: var(--kq-navy); background: #fff; }
+.kq-field__input::placeholder { color: #66707F; font-size: .875rem; font-weight: 500; }
+.kq-field__input[aria-invalid="true"] { border-color: var(--kq-error); background: #FFF7F7; }
+.kq-field__error { color: var(--kq-error); font-size: var(--kq-fs-xs); font-weight: 700; line-height: 1.3; }
+.kq-form__note { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: -.35rem; color: var(--kq-navy); font-size: var(--kq-fs-xs); line-height: 1.3; text-align: center; }
+.kq-form__note > svg { width: .875rem; height: .875rem; flex: none; fill: none; stroke: var(--kq-blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.kq-quote__done { display: grid; justify-items: center; gap: .5rem; padding: 1.25rem .5rem .75rem; text-align: center; }
+.kq-quote__done:focus { outline: none; }
+.kq-quote__done-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--kq-sky); color: var(--kq-blue); box-shadow: inset 0 0 0 1px var(--kq-blue-100); }
+.kq-quote__done-icon svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.kq-quote__done-title { color: var(--kq-navy); font-size: 1.125rem; font-weight: 700; }
+.kq-quote__done-text { max-width: 36ch; color: var(--kq-text); font-size: var(--kq-fs-small); }
+.kq-quote__done-text a { color: var(--kq-blue); font-weight: 700; }
+@media (max-width: 40rem) {
+  .kq-form__row { gap: .6rem; }
+  .kq-field__input::placeholder { font-size: .8125rem; }
+}
+@media (max-width: 22rem) { .kq-form__row { grid-template-columns: 1fr; } }
+
+
+/* 7. Swipe rows on phones ----------------------------------------------------
+   Add .kq-slider to a card grid and put <p class="kq-swipe-hint"> after it. */
+.kq-swipe-hint { display: none; margin-top: .6rem; color: var(--kq-navy); font-size: var(--kq-fs-xs); text-align: center; }
+@media (max-width: 40rem) {
+  .kq-slider {
+    display: flex !important; grid-template-columns: none !important; grid-template-rows: none !important;
+    gap: .85rem; margin-inline: calc(-1 * var(--kq-edge)); padding: 0 var(--kq-edge) .25rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--kq-edge);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .kq-slider::-webkit-scrollbar { display: none; }
+  .kq-slider > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .kq-swipe-hint { display: block; }
+}
+
+
+/* 8. Header ------------------------------------------------------------------
+   White bar 100px (92px from 1408px down, 76px from 768px down) on a 4px
+   blue strip. Logo left, nav centred, blue call button right. Sticky. The
+   full nav shows from 1200px up; below that the "Menu" button opens the
+   drawer. Nav spacing and active state follow the sister-brand header. */
+.kq-header { position: sticky; top: 0; z-index: 60; background: #fff; border-bottom: 4px solid var(--kq-blue); box-shadow: 0 2px 14px rgba(7, 26, 61, .12); }
+.kq-header__inner { position: relative; display: flex; align-items: center; gap: 1rem; height: var(--kq-nav-h); }
+.kq-header__brand { flex: none; display: block; line-height: 0; }
+.kq-header__brand img { width: auto; height: 5.25rem; }
+
+.kq-nav { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.kq-nav__list { display: flex; align-items: stretch; gap: .5rem; height: var(--kq-nav-h); }
+.kq-nav__item { position: relative; display: flex; }
+.kq-nav__item--mega { position: static; }                 /* the panel centres on the header */
+.kq-nav__link {
+  display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
+  height: 100%; padding-inline: 1.1875rem; border: 0; background: none; cursor: pointer;
+  color: var(--kq-navy); font-family: inherit; font-size: 1.0625rem; font-weight: 500; letter-spacing: .005em;
+  text-decoration: none; white-space: nowrap; transition: color .2s, background-color .2s;
+}
+.kq-nav__link:hover, .kq-nav__link[aria-expanded="true"] { color: var(--kq-blue); background: var(--kq-sky); }
+.kq-nav__link[aria-current="page"] { color: var(--kq-blue); font-weight: 700; box-shadow: inset 0 -3px 0 var(--kq-blue); }
+.kq-nav__chev { width: .75rem; height: .75rem; fill: none; stroke: currentColor; stroke-width: 2.5; transition: transform .2s; }
+.kq-nav__link[aria-expanded="true"] .kq-nav__chev { transform: rotate(180deg); }
+
+.kq-header__actions { flex: none; display: flex; align-items: center; gap: 1rem; }
+.kq-header__call { padding-inline: 1.1rem; }
+
+/* "Menu" button: three bars + the word (Sean, Nov 27). Bars turn into an X. */
+.kq-burger {
+  display: none; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 .8rem 0 .7rem;
+  border: 1px solid var(--kq-line-strong); border-radius: var(--kq-radius); background: #fff; cursor: pointer;
+  color: var(--kq-navy); font-size: 1rem; font-weight: 700; line-height: 1;
+}
+.kq-burger__bars { display: grid; gap: 5px; width: 1.25rem; }
+.kq-burger__bars span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.kq-burger[aria-expanded="true"] .kq-burger__bars span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.kq-burger[aria-expanded="true"] .kq-burger__bars span:nth-child(2) { opacity: 0; }
+.kq-burger[aria-expanded="true"] .kq-burger__bars span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.kq-burger:hover { border-color: var(--kq-blue); color: var(--kq-blue); }
+
+/* 1200-1407px: the same nav, tightened so every item and the call button fit. */
+@media (max-width: 88rem) {
+  .kq-header__brand img { height: 4.75rem; }
+  .kq-header__inner { gap: .75rem; }
+  .kq-nav__list { gap: .25rem; }
+  .kq-nav__link { padding-inline: .85rem; font-size: 1rem; }
+  .kq-header__call { min-height: 3rem; padding: .6rem 1rem; font-size: 1rem; }
+}
+@media (max-width: 74.99rem) {
+  .kq-nav { display: none; }
+  .kq-header__actions { margin-left: auto; }
+  .kq-burger { display: inline-flex; }
+  .kq-header__call { padding-inline: 1.2rem; }
+}
+@media (max-width: 48rem) {
+  .kq-header__brand img { height: 3.75rem; }
+  .kq-header__actions { gap: .5rem; }
+  /* Phones: a blue square icon button (the only icon-only call button). */
+  .kq-header__call { width: 2.75rem; min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; }
+  .kq-header__call-label { display: none; }
+  .kq-header__call .kq-btn__icon { width: 1.25rem; height: 1.25rem; }
+}
+
+/* Services mega dropdown: four columns (Roofing / Flat Roof Systems /
+   Repairs & Care / Siding & More), icon + name only, then a foot strip with
+   Open 24/7, Licensed & insured and a Free Estimate button. */
+.kq-drop {
+  position: absolute; top: 100%; left: 50%; z-index: 70; transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(4, max-content); gap: .25rem 2.25rem;
+  width: max-content; max-width: calc(100vw - 2rem); padding: 1rem 1.5rem 0;
+  border: 1px solid var(--kq-line); border-top: 0; border-radius: 0 0 var(--kq-radius) var(--kq-radius);
+  background: #fff; color: var(--kq-text); box-shadow: var(--kq-shadow-menu);
+}
+.kq-drop::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--kq-blue); }
+.kq-drop__col { min-width: 0; }
+.kq-drop__head {
+  margin: 0 0 .35rem; padding-bottom: .4rem; border-bottom: 1px solid var(--kq-line);
+  color: var(--kq-navy); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase;
+}
+.kq-drop__list { display: grid; gap: 1px; }
+.kq-drop__link {
+  display: flex; align-items: center; gap: .6rem; margin-inline: -.55rem; padding: .4rem .55rem; border-radius: var(--kq-radius);
+  color: var(--kq-navy); font-size: 1rem; font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s, color .15s;
+}
+.kq-drop__link svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: var(--kq-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kq-drop__link:hover, .kq-drop__link:focus-visible { background: var(--kq-sky); color: var(--kq-blue); }
+.kq-drop__link.is-urgent { color: var(--kq-blue); font-weight: 700; }
+.kq-drop__foot {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem;
+  margin: .75rem -1.5rem 0; padding: .6rem 1.5rem; border-top: 1px solid var(--kq-line); background: var(--kq-sky);
+  color: var(--kq-navy); font-size: .9375rem; font-weight: 700; white-space: nowrap;
+}
+.kq-drop__mark { display: inline-flex; align-items: center; gap: .45rem; }
+.kq-drop__mark svg { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: var(--kq-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kq-drop__foot .kq-btn { margin-left: auto; }
+/* Current page inside the dropdown: highlight the link and the Services item. */
+.kq-nav__item:has(.kq-drop__link[aria-current="page"]) > .kq-nav__link { color: var(--kq-blue); font-weight: 700; box-shadow: inset 0 -3px 0 var(--kq-blue); }
+.kq-drop__link[aria-current="page"] { background: var(--kq-sky); color: var(--kq-blue); font-weight: 700; }
+@media (max-width: 88rem) {
+  .kq-drop { gap: .25rem 1.5rem; padding-inline: 1.25rem; }
+  .kq-drop__link { font-size: .9688rem; }
+  .kq-drop__foot { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+}
+
+
+/* 9. Drawer ----------------------------------------------------------------
+   Drops down under the header below 1200px. The four service groups open as
+   accordions. Rows are compact so About Us and Contact Us show without
+   scrolling at 375 x 560. */
+.kq-drawer {
+  position: absolute; top: 100%; left: 0; right: 0;
+  max-height: calc(100vh - var(--kq-header-h)); max-height: calc(100dvh - var(--kq-header-h));
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: .25rem var(--kq-edge) 1rem; border-top: 4px solid var(--kq-blue); background: #fff; box-shadow: var(--kq-shadow-menu);
+}
+.kq-drawer__list > li + li { border-top: 1px solid var(--kq-line); }
+.kq-drawer__link {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .6rem 0;
+  border: 0; background: none; text-align: left; cursor: pointer;
+  color: var(--kq-navy); font-size: 1.0625rem; font-weight: 500; line-height: 1.35; text-decoration: none;
+}
+.kq-drawer__link[aria-current="page"] { color: var(--kq-blue); font-weight: 700; }
+.kq-drawer__chev { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform .2s; }
+.kq-drawer__link[aria-expanded="true"] { color: var(--kq-blue); }
+.kq-drawer__link[aria-expanded="true"] .kq-drawer__chev { transform: rotate(180deg); }
+.kq-drawer__label { padding: .55rem 0 .1rem; color: var(--kq-navy); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.kq-drawer__list > .kq-drawer__label + li { border-top: 0; }
+.kq-drawer__group > .kq-drawer__link { padding-left: .75rem; }
+.kq-drawer__sub { padding: 0 0 .5rem 1.5rem; }
+.kq-drawer__sub a { display: block; padding: .4rem 0; color: var(--kq-text); font-size: 1rem; font-weight: 300; text-decoration: none; }
+.kq-drawer__sub a:hover { color: var(--kq-blue); }
+.kq-drawer__sub a.is-urgent { color: var(--kq-blue); font-weight: 700; }
+.kq-drawer__sub a[aria-current="page"] { color: var(--kq-blue); font-weight: 700; }
+.kq-drawer__group:has(.kq-drawer__sub a[aria-current="page"]) > .kq-drawer__link { color: var(--kq-blue); font-weight: 700; }
+.kq-drawer__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .75rem; }
+.kq-drawer__actions .kq-btn { min-height: 2.9rem; padding-inline: .5rem; font-size: 1rem; }
+@media (min-width: 75rem) { .kq-drawer { display: none !important; } }
+
+
+/* 10. Cards (leaf shape) -----------------------------------------------------
+   <article class="kq-card">
+     <div class="kq-card__media"><img …></div>           (optional, 3:2)
+     <div class="kq-card__body">
+       <p class="kq-card__tag">Tag</p><h3 class="kq-card__title">Title</h3>
+       <p class="kq-card__text">Up to three lines</p>
+       <div class="kq-card__foot">link or button</div>
+     </div>
+   </article> */
+.kq-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--kq-line); border-radius: var(--kq-leaf); background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.kq-card:hover { border-color: var(--kq-line-strong); box-shadow: var(--kq-shadow-card); }
+.kq-card__media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--kq-sky); }
+.kq-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.kq-card__body { display: flex; flex-direction: column; flex: 1; gap: .45rem; padding: 1.15rem 1.25rem 1.25rem; }
+.kq-card__tag { color: var(--kq-blue); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
+.kq-card__title { font-size: var(--kq-fs-h3); letter-spacing: -.012em; }
+.kq-card__text { color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.55; }
+.kq-card__foot { margin-top: auto; padding-top: .5rem; }
+
+
+/* 11. FAQ, boxed items --------------------------------------------------------
+   <div class="kq-faq [kq-faq--2col]" data-accordion>
+     <details class="kq-faq__item" name="…"><summary>Question</summary><div class="kq-faq__a"><p>Answer</p></div></details>
+   </div> */
+.kq-faq { display: grid; gap: .6rem; align-items: start; }
+.kq-faq--2col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.25rem; }
+.kq-faq__item { border: 1px solid var(--kq-line); border-left: 3px solid var(--kq-line-strong); border-radius: var(--kq-radius); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.kq-faq__item[open] { border-left-color: var(--kq-blue); box-shadow: var(--kq-shadow-sm); }
+.kq-faq__item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3.75rem; padding: .75rem 1rem .75rem 1.1rem;
+  color: var(--kq-navy); font-size: 1rem; font-weight: 700; line-height: 1.35; list-style: none; cursor: pointer;
+}
+.kq-faq__item summary::-webkit-details-marker { display: none; }
+.kq-faq__item summary::after {
+  content: ""; flex: none; width: 1.75rem; height: 1.75rem; border-radius: var(--kq-radius);
+  background: var(--kq-sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071A3D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 1rem no-repeat;
+  transition: background-color .2s;
+}
+.kq-faq__item[open] summary::after { background-color: var(--kq-blue); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E"); }
+.kq-faq__item summary:hover { color: var(--kq-blue); }
+.kq-faq__a { padding: 0 3.25rem 1rem 1.1rem; color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.6; }
+.kq-faq__a a { color: var(--kq-blue); font-weight: 700; }
+@media (max-width: 60rem) { .kq-faq--2col { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .kq-faq__a { padding-right: 1.1rem; } }
+
+
+/* 12. FAQ, ruled list + help bar ---------------------------------------------
+   Centred head, one column of questions between hairlines, round +/- icon,
+   then a navy "Still have questions?" bar.
+   <div class="kq-faqlist" data-accordion>
+     <details class="kq-faqlist__item" name="…"><summary>Q<span class="kq-faqlist__icon" aria-hidden="true"></span></summary><div class="kq-faqlist__a"><p>A</p></div></details>
+   </div> */
+.kq-faqlist { max-width: 820px; margin-inline: auto; border-top: 1px solid var(--kq-line); }
+.kq-faqlist__item { border-bottom: 1px solid var(--kq-line); }
+.kq-faqlist__item summary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 3.75rem; padding: .95rem 0; color: var(--kq-navy); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; list-style: none; cursor: pointer; }
+.kq-faqlist__item summary::-webkit-details-marker { display: none; }
+.kq-faqlist__item summary:hover { color: var(--kq-blue); }
+.kq-faqlist__icon { position: relative; flex: none; width: 2rem; height: 2rem; border: 1.5px solid var(--kq-blue); border-radius: 50%; transition: background-color .2s ease; }
+.kq-faqlist__icon::before, .kq-faqlist__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: .75rem; height: 2px; background: var(--kq-blue); transform: translate(-50%, -50%); }
+.kq-faqlist__icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
+.kq-faqlist__item[open] .kq-faqlist__icon { background: var(--kq-blue); }
+.kq-faqlist__item[open] .kq-faqlist__icon::before, .kq-faqlist__item[open] .kq-faqlist__icon::after { background: #fff; }
+.kq-faqlist__item[open] .kq-faqlist__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.kq-faqlist__a { padding: 0 3.25rem 1.2rem 0; color: var(--kq-text); line-height: 1.65; }
+.kq-faqlist__a a { color: var(--kq-blue); font-weight: 700; }
+
+.kq-faqmore { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; max-width: 820px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; border-radius: 6px; background: var(--kq-navy); color: #fff; }
+.kq-faqmore__copy { display: flex; flex: 1 1 18rem; align-items: center; gap: .9rem; min-width: 0; }
+.kq-faqmore__ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 50%; }
+.kq-faqmore__ico svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kq-faqmore__title { color: #fff; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.kq-faqmore__text { margin-top: .15rem; color: var(--kq-on-dark); font-size: var(--kq-fs-small); }
+.kq-faqmore__actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.kq-faqmore .kq-btn { min-height: 3rem; padding-inline: 1.25rem; font-size: 1rem; }
+.kq-faqmore__link { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; color: #fff; font-size: var(--kq-fs-small); font-weight: 700; text-decoration: none; }
+.kq-faqmore__link svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.kq-faqmore__link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.kq-faqmore__link:hover svg { transform: translateX(3px); }
+@media (max-width: 40rem) {
+  .kq-faqlist__item summary { font-size: 1rem; }
+  .kq-faqlist__a { padding-right: 0; }
+  .kq-faqmore { padding: 1.1rem; }
+  .kq-faqmore__actions { width: 100%; }
+  .kq-faqmore__actions .kq-btn { flex: 1 1 100%; }
+}
+
+
+/* 13. Service photo tiles -----------------------------------------------------
+   Six tiles, 3 x 2. The photo fills the tile; a number badge sits top left
+   and the text sits on its own navy gradient at the bottom, so it reads
+   over any photo. The whole tile links to the free estimate.
+   <ul class="kq-svcs kq-slider"><li class="kq-svc"><img class="kq-svc__img" …><span class="kq-svc__num" aria-hidden="true">01</span>
+     <div class="kq-svc__body"><h3 class="kq-svc__title">…</h3><p class="kq-svc__text">…</p><a class="kq-svc__more" href="contact-us.html" aria-label="…">Get a Free Estimate<svg aria-hidden="true"><use href="#kq-i-arrow"/></svg></a></div></li></ul> */
+.kq-svcs { --tile-h: clamp(13rem, calc((100vh - 20rem) / 2), 17rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.kq-svc {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-width: 0; height: var(--tile-h);
+  border-radius: var(--kq-leaf); background: var(--kq-navy); box-shadow: var(--kq-shadow-sm);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.kq-svc__img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.kq-svc::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(7, 26, 61, .28) 0%, transparent 35%); }
+.kq-svc::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.5rem; height: 4px; background: var(--kq-blue-400); transition: width .35s ease; }
+.kq-svc__num {
+  position: absolute; top: .9rem; left: .9rem;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.6rem; height: 2.1rem; padding: 0 .55rem;
+  border-radius: 10px 3px 10px 3px; background: var(--kq-blue); color: #fff;
+  font-size: .9375rem; font-weight: 700; letter-spacing: .02em; line-height: 1; box-shadow: 0 4px 14px rgba(7, 26, 61, .3);
+}
+.kq-svc__body { display: flex; flex-direction: column; gap: .4rem; padding: 2.75rem 1.35rem 1.15rem; background: linear-gradient(180deg, rgba(7, 26, 61, 0) 0, rgba(7, 26, 61, .86) 2.6rem, rgba(7, 26, 61, .94) 100%); }
+.kq-svc__title { color: #fff; font-size: var(--kq-fs-h3); letter-spacing: -.015em; white-space: nowrap; overflow: hidden; }
+.kq-svc__text { min-height: 3em; color: rgba(255, 255, 255, .9); font-size: var(--kq-fs-small); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kq-svc__more { display: inline-flex; align-self: flex-start; align-items: center; gap: .45rem; margin-top: .2rem; color: #fff; font-size: var(--kq-fs-small); font-weight: 700; text-decoration: none; }
+.kq-svc__more svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: var(--kq-blue-300); stroke-width: 2.4; transition: transform .2s; }
+.kq-svc__more::before { content: ""; position: absolute; inset: 0; z-index: 1; }     /* whole tile is clickable */
+.kq-svc__more:focus-visible { outline: none; }
+.kq-svc:focus-within { outline: 3px solid var(--kq-blue); outline-offset: 3px; }
+.kq-svc:hover { box-shadow: var(--kq-shadow-card); transform: translateY(-3px); }
+.kq-svc:hover .kq-svc__img { transform: scale(1.06); }
+.kq-svc:hover::after { width: 100%; }
+.kq-svc:hover .kq-svc__more { color: var(--kq-blue-300); }
+.kq-svc:hover .kq-svc__more svg { transform: translateX(4px); }
+@media (max-width: 75rem) {
+  .kq-svc__text { -webkit-line-clamp: 3; min-height: 4.5em; }
+  .kq-svc__body { padding-inline: 1.1rem; }
+}
+@media (max-width: 60rem) { .kq-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); --tile-h: 15rem; } }
+@media (max-width: 40rem) {
+  .kq-svcs { --tile-h: 19rem; }
+  .kq-svc:hover { transform: none; }
+}
+
+
+/* 14. Flat vs. shingle comparison table --------------------------------------
+   One table: criteria down the left, a navy Flat column and a blue Shingle
+   column, each headed by a photo; buttons in the footer row. On phones each
+   criterion becomes a label row over the two columns. */
+.kq-compare__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; overflow: hidden; border: 1px solid var(--kq-line); border-radius: var(--kq-leaf); background: #fff; }
+.kq-compare__table col.kq-compare__label-col { width: 16%; }
+.kq-compare__table th, .kq-compare__table td { padding: .85rem 1.35rem; text-align: left; vertical-align: top; }
+.kq-compare__table tbody th { border-right: 1px solid var(--kq-line); background: var(--kq-pale); color: var(--kq-navy); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.kq-compare__table tbody td { color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.5; }
+.kq-compare__table tbody tr + tr > * { border-top: 1px solid var(--kq-line); }
+.kq-compare__table tbody td + td, .kq-compare__table thead th + th + th, .kq-compare__table tfoot td + td { border-left: 1px solid var(--kq-line); }
+.kq-compare__table thead th { padding: 0; vertical-align: bottom; border-bottom: 1px solid var(--kq-line-strong); background: #fff; }
+.kq-compare__corner { padding: 1rem 1.35rem !important; border-right: 1px solid var(--kq-line); background: var(--kq-pale) !important; vertical-align: middle !important; color: var(--kq-navy); font-size: var(--kq-fs-xs); font-weight: 500; }
+.kq-compare__sys { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: .9rem 1.35rem; color: #fff; }
+.kq-compare__sys--flat { background: var(--kq-navy); }
+.kq-compare__sys--shingle { background: var(--kq-blue); }
+.kq-compare__sys img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px 3px 10px 3px; }
+.kq-compare__sys small { display: block; color: rgba(255, 255, 255, .84); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.kq-compare__sys strong { display: block; margin-top: .2rem; color: #fff; font-size: clamp(1.25rem, 1.05rem + .5vw, 1.55rem); line-height: 1.15; letter-spacing: -.015em; }
+.kq-compare__table tfoot td { padding: .85rem 1.35rem; border-top: 1px solid var(--kq-line); background: #FBFCFE; }
+.kq-compare__table tfoot td:first-child { border-right: 1px solid var(--kq-line); background: var(--kq-pale); }
+@media (min-width: 60.01rem) and (max-height: 780px) {
+  .kq-compare__table th, .kq-compare__table td { padding: .55rem 1.1rem; }
+  .kq-compare__table tbody td { font-size: .875rem; line-height: 1.4; }
+  .kq-compare__sys { grid-template-columns: 4.5rem minmax(0, 1fr); padding: .6rem 1.1rem; }
+  .kq-compare__table tfoot td { padding: .6rem 1.1rem; }
+}
+@media (max-width: 40rem) {
+  .kq-compare__table, .kq-compare__table thead, .kq-compare__table tbody, .kq-compare__table tfoot { display: block; }
+  .kq-compare__table colgroup { display: none; }
+  .kq-compare__table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kq-compare__corner, .kq-compare__table tfoot td:first-child { display: none; }
+  .kq-compare__table tbody th { grid-column: 1 / -1; padding: .5rem .85rem; border-right: 0; }
+  .kq-compare__table tbody tr + tr > * { border-top: 0; }
+  .kq-compare__table tbody tr > th { border-top: 1px solid var(--kq-line); }
+  .kq-compare__table tbody td { padding: .65rem .85rem; font-size: .875rem; }
+  .kq-compare__table tbody td + td { border-left: 1px solid var(--kq-line); }
+  .kq-compare__table thead th + th + th { border-left: 1px solid rgba(255, 255, 255, .2); }
+  .kq-compare__sys { grid-template-columns: 1fr; gap: .6rem; padding: .75rem .85rem; }
+  .kq-compare__sys strong { font-size: 1.1rem; }
+  .kq-compare__table tfoot td { padding: .75rem .85rem; }
+  .kq-compare__table tfoot .kq-btn { width: 100%; padding-inline: .5rem; font-size: .9rem; white-space: normal; text-align: center; }
+}
+
+
+/* 15. Building types: leaf cards with line drawings --------------------------
+   .kq-types--ruled draws one long divider along the section's top edge. The
+   drawings are inline SVG (see index.html): .roof strokes blue, .fill tints. */
+.kq-types--ruled { position: relative; }
+.kq-types--ruled::before { content: ""; position: absolute; top: 0; left: max(var(--kq-edge), (100% - var(--kq-max)) / 2 + var(--kq-edge)); right: max(var(--kq-edge), (100% - var(--kq-max)) / 2 + var(--kq-edge)); height: 2px; background: var(--kq-navy); opacity: .35; }
+.kq-types__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.kq-types__art { display: flex; align-items: flex-end; justify-content: center; height: 8.25rem; padding: 1rem 1rem 0; border-bottom: 3px solid var(--kq-blue); background: linear-gradient(180deg, var(--kq-sky), #fff); }
+.kq-types__art svg { width: 100%; max-width: 13.5rem; height: 100%; fill: none; stroke: var(--kq-navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kq-types__art .roof { stroke: var(--kq-blue); stroke-width: 3.5; }
+.kq-types__art .fill { fill: var(--kq-blue-100); stroke: none; }
+.kq-types__where { display: flex; align-items: flex-start; gap: .45rem; min-height: calc(2.8em + .75rem); padding-top: .75rem; border-top: 1px solid var(--kq-line); color: var(--kq-navy); font-size: var(--kq-fs-xs); font-weight: 700; line-height: 1.4; }
+.kq-types__where svg { width: 1rem; height: 1rem; flex: none; margin-top: .05rem; fill: none; stroke: var(--kq-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 60.01rem) and (max-height: 780px) { .kq-types__art { height: 6.5rem; } }
+@media (max-width: 75rem) { .kq-types__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* 16. CTA banner on a photo ---------------------------------------------------
+   Full width, centred: a real crew photo under a royal-blue-to-navy layer,
+   small eyebrow, title, one line, Estimate + Call, then a note row. Every
+   CTA banner on the site uses this block (no split cards, no patterns).
+   Markup in BUILD-NOTES.md. */
+.kq-cta { position: relative; isolation: isolate; overflow: hidden; background: var(--kq-navy); color: #fff; }
+.kq-cta__bg { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.kq-cta::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(120deg, rgba(0, 54, 172, .9) 0%, rgba(7, 26, 61, .88) 100%); }
+.kq-cta__inner { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-block: clamp(2.75rem, 2rem + 2.6vw, 4.75rem); text-align: center; }
+.kq-cta__eyebrow { color: var(--kq-blue-100); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.kq-cta__title { max-width: 22ch; margin: .55rem auto 0; color: #fff; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.18; letter-spacing: -.02em; }
+.kq-cta__text { max-width: 58ch; margin: .85rem auto 0; color: rgba(255, 255, 255, .9); font-size: 1.0625rem; }
+.kq-cta__actions { margin-top: 1.75rem; }
+.kq-cta__note { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; margin-top: 1.5rem; color: rgba(255, 255, 255, .82); font-size: var(--kq-fs-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.kq-cta__note li + li::before { content: "\00B7"; margin-right: 1rem; }
+@media (max-width: 40rem) {
+  .kq-cta__note { flex-direction: column; gap: .3rem; }
+  .kq-cta__note li + li::before { content: none; }
+}
+
+
+/* 17. Projects mosaic: one large tile + four ---------------------------------
+   <div class="kq-projects__grid kq-slider"><figure class="kq-project"><img …><figcaption><strong>Title</strong>One line</figcaption></figure> ×5</div> */
+.kq-projects__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(10.5rem, 23vh, 13rem)); gap: .9rem; }
+.kq-project { position: relative; overflow: hidden; border-radius: var(--kq-leaf); background: var(--kq-navy); }
+.kq-project:first-child { grid-column: span 2; grid-row: span 2; }
+.kq-project img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.kq-project:hover img { transform: scale(1.04); }
+.kq-project figcaption { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1.1rem .9rem; background: linear-gradient(180deg, transparent, rgba(7, 26, 61, .7) 40%, rgba(7, 26, 61, .92)); color: var(--kq-on-dark); font-size: var(--kq-fs-xs); line-height: 1.4; }
+.kq-project figcaption strong { display: block; color: #fff; font-size: 1rem; }
+.kq-project:first-child figcaption strong { font-size: 1.25rem; }
+.kq-projects__more { display: flex; justify-content: center; margin-top: 1.25rem; }
+@media (max-width: 60rem) { .kq-projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 12rem; } }
+@media (max-width: 40rem) {
+  .kq-projects__grid { grid-auto-rows: auto; }
+  .kq-project, .kq-project:first-child { aspect-ratio: 4 / 3; }
+}
+
+
+/* 18. Areas (ported from the approved Far Rockaway areas section): neighborhood
+   cards in four columns with one highlighted card, a building-type row, and an
+   estimate bar. Plain panels, no grid lines or textures. */
+.kq-areas__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.kq-area { display: flex; align-items: flex-start; gap: .85rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--kq-line); border-radius: var(--kq-radius); background: #fff; }
+.kq-area__ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--kq-sky); }
+.kq-area__ico svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--kq-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kq-area h3 { color: var(--kq-navy); font-size: 1.0625rem; line-height: 1.3; }
+.kq-area p { margin-top: .2rem; color: var(--kq-text); font-size: .875rem; line-height: 1.45; }
+.kq-area--main { border-color: var(--kq-blue); background: var(--kq-blue); }
+.kq-area--main h3 { color: #fff; }
+.kq-area--main p { color: #fff; font-weight: 700; }
+.kq-area--main .kq-area__ico { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); }
+.kq-area--main .kq-area__ico svg { stroke: #fff; }
+.kq-areas__mix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 2rem 0 0; padding: 1.75rem 0 0; border-top: 1px solid var(--kq-line); list-style: none; }
+.kq-areas__mix li { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; }
+.kq-areas__mix .kq-ico { width: 2.5rem; height: 2.5rem; background: #fff; }
+.kq-areas__mix .kq-ico svg { width: 1.1rem; height: 1.1rem; }
+.kq-areas__mix strong { display: block; color: var(--kq-navy); font-size: .9375rem; line-height: 1.35; }
+.kq-areas__mix div span { display: block; margin-top: .15rem; color: var(--kq-text); font-size: .875rem; line-height: 1.45; }
+.kq-areas__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; padding: 1.25rem 1.5rem; border: 1px solid var(--kq-line); border-radius: var(--kq-radius); background: #fff; }
+.kq-areas__cta p { display: flex; align-items: center; gap: .6rem; color: var(--kq-navy); font-weight: 700; }
+.kq-areas__cta p svg { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--kq-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 60rem) {
+  .kq-areas__grid, .kq-areas__mix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .kq-areas__grid { gap: .6rem; }
+  .kq-area { flex-direction: column; gap: .6rem; padding: 1rem; }
+  .kq-areas__mix { grid-template-columns: minmax(0, 1fr); }
+  .kq-areas__cta { padding: 1.1rem; }
+  .kq-areas__cta p { align-items: flex-start; font-size: .9375rem; }
+  .kq-areas__cta .kq-actions { width: 100%; }
+}
+
+
+/* 19. Reviews: head + badges, Trustindex slot, Google fallback card ----------
+   Every reviews section keeps the Google 5.0 + Yelp 5.0 badges. Until a
+   Trustindex widget exists (ID pending from Sean), the "Read our Google
+   reviews" card shows; it hides by itself once a widget draws. */
+.kq-reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1rem; }
+.kq-reviews__head .kq-title { max-width: none; }
+.kq-reviews__badges { display: flex; flex-wrap: wrap; gap: .6rem; }
+.kq-reviews__badges .kq-rating { padding: .45rem .9rem .45rem .6rem; border-color: var(--kq-blue-100); border-bottom-color: var(--kq-blue); }
+.kq-ti-slot { display: flex; flex-direction: column; justify-content: center; min-height: 10rem; }
+.kq-ti-slot:has([class*="ti-widget"]) { justify-content: flex-start; }
+.kq-ti-slot:has([class*="ti-widget"]) .kq-gcard { display: none; }
+.kq-gcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.4rem; padding: 1.25rem 1.5rem; border: 1px solid var(--kq-blue-100); border-left: 4px solid var(--kq-blue); border-radius: var(--kq-leaf); background: #fff; box-shadow: var(--kq-shadow-sm); }
+.kq-gcard__logo { display: grid; place-items: center; width: 4rem; height: 4rem; border: 1px solid var(--kq-line); border-radius: 50%; background: #fff; }
+.kq-gcard__logo svg { width: 2.1rem; height: 2.1rem; }
+.kq-gcard__title { color: var(--kq-navy); font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.kq-gcard__title .kq-stars { font-size: 1rem; }
+.kq-gcard__text { margin-top: .25rem; color: var(--kq-text); font-size: var(--kq-fs-small); }
+@media (min-width: 64.01rem) { .kq-reviews__head .kq-title { white-space: nowrap; } }
+@media (max-width: 48rem) {
+  .kq-reviews__head { align-items: flex-start; }
+  .kq-gcard { grid-template-columns: auto minmax(0, 1fr); padding: 1.1rem 1rem; }
+  .kq-gcard__logo { width: 3.25rem; height: 3.25rem; }
+  .kq-gcard .kq-btn { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .kq-reviews__badges { width: 100%; }
+  .kq-reviews__badges .kq-rating { flex: 1 1 9.5rem; justify-content: center; }
+}
+
+
+/* 20. Contact: detail tiles + map card | wide form card ----------------------
+   No street address: the tiles are Call us / Service area (Serving all of
+   Queens) / Hours (Open 24/7) / Licensed & insured. The business-name map
+   is 380px+ so Google's place card shows. Both columns stretch; the message
+   box grows (.kq-field--grow) so the form ends level with the map. */
+.kq-contact__inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.25rem; align-items: stretch; }
+.kq-contact__location { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--kq-blue-100); border-radius: 8px; background: #fff; }
+.kq-contact__details { padding: 1.25rem 1.25rem 1rem; }
+.kq-contact__title { margin: 0 0 .9rem; color: var(--kq-navy); font-size: clamp(1.4rem, 1.2rem + .5vw, 1.65rem); line-height: 1.2; letter-spacing: -.015em; }
+.kq-contact__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.kq-contact__tile { display: flex; align-items: center; gap: .75rem; min-width: 0; padding: .75rem .9rem; border: 1px solid var(--kq-line); border-radius: 8px; background: #fff; }
+.kq-contact__ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--kq-blue); }
+.kq-contact__ico svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kq-contact__label { color: var(--kq-navy); font-size: .6875rem; font-weight: 700; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
+.kq-contact__value { display: block; color: var(--kq-navy); font-size: 1rem; font-weight: 700; line-height: 1.35; text-decoration: none; }
+a.kq-contact__value:hover, a.kq-contact__value:focus-visible { color: var(--kq-blue); text-decoration: underline; text-underline-offset: .2em; }
+.kq-contact__map { position: relative; flex: 1; min-height: 23.75rem; border-top: 1px solid var(--kq-blue-100); background: #E6ECF5; }
+.kq-contact__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.kq-contact__form.kq-quote { display: flex; flex-direction: column; gap: .85rem; border-radius: 8px; }
+.kq-contact__form-head { padding-bottom: .85rem; border-bottom: 1px solid var(--kq-line); text-align: center; }
+.kq-contact__form .kq-quote__title { font-size: clamp(1.4rem, 1.2rem + .5vw, 1.65rem); }
+.kq-contact__form .kq-quote__sub { margin-top: .3rem; }
+.kq-contact__form .kq-field__input { min-height: 3rem; }
+.kq-contact__form .kq-form { flex: 1; display: flex; flex-direction: column; }
+.kq-contact__form .kq-field--grow { flex: 1; grid-template-rows: auto minmax(6rem, 1fr) auto; }
+.kq-contact__form .kq-field--grow .kq-field__input--area { height: 100%; }
+@media (max-width: 60rem) {
+  .kq-contact__inner { grid-template-columns: minmax(0, 1fr); }
+  .kq-contact__form { order: -1; }
+  .kq-contact__map { flex: none; height: 23.75rem; }
+}
+@media (max-width: 40rem) {
+  .kq-contact__tiles { grid-template-columns: minmax(0, 1fr); }
+  .kq-contact__details { padding: 1.1rem; }
+  .kq-contact__form.kq-quote { padding: 1.1rem; }
+}
+
+
+/* 21. Detail rows (call / area / hours), for side panels on inner pages ----
+   <ul class="kq-details"><li><span class="kq-ico"><svg><use href="#kq-i-phone"/></svg></span><div><p class="kq-details__label">Call</p><p class="kq-details__value kq-details__value--lg"><a href="tel:+17184894009">(718) 489-4009</a></p></div></li></ul> */
+.kq-details li { display: flex; align-items: center; gap: .85rem; padding: .7rem 0; }
+.kq-details li + li { border-top: 1px solid var(--kq-line); }
+.kq-details .kq-ico { width: 2.4rem; height: 2.4rem; }
+.kq-details .kq-ico svg { width: 1.1rem; height: 1.1rem; }
+.kq-details__label { color: var(--kq-navy); font-size: .6875rem; font-weight: 700; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
+.kq-details__value { margin-top: .1rem; color: var(--kq-navy); font-size: var(--kq-fs-small); font-weight: 700; line-height: 1.4; }
+.kq-details__value a { color: inherit; text-decoration: none; }
+.kq-details__value a:hover { color: var(--kq-blue); text-decoration: underline; text-underline-offset: .2em; }
+.kq-details__value--lg { font-size: 1.25rem; }
+
+
+/* 22. Inner page hero + breadcrumb -------------------------------------------
+   Solid navy (no patterns), a blue rule bottom left. Not used on the
+   homepage. The header is sticky, so no top offset is needed.
+   <section class="kq-phero" aria-labelledby="page-title"><div class="kq-container kq-phero__inner">
+     <div class="kq-phero__copy"><nav class="kq-crumbs" …>…</nav><h1 id="page-title">Title</h1><p>One or two lines</p></div>
+     <div class="kq-phero__aside">optional buttons</div></div></section> */
+.kq-phero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem); background: var(--kq-navy); color: var(--kq-on-dark); }
+.kq-phero::after { content: ""; position: absolute; left: 0; bottom: 0; width: min(18rem, 40%); height: 4px; background: var(--kq-blue-400); }
+.kq-phero__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 1.5rem 3rem; align-items: center; }
+.kq-phero h1 { margin-top: .75rem; color: #fff; font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); letter-spacing: -.028em; }
+.kq-phero__copy > p { max-width: 58ch; margin-top: .75rem; color: var(--kq-on-dark); font-size: var(--kq-fs-lede); }
+.kq-phero__aside { justify-self: end; }
+@media (max-width: 60rem) {
+  .kq-phero__inner { grid-template-columns: minmax(0, 1fr); }
+  .kq-phero__aside { justify-self: start; }
+}
+
+
+/* 23. Pager -----------------------------------------------------------------
+   Six items a page, every screen size: ‹ Prev 1 2 3 Next ›. js builds the
+   buttons inside <nav class="kq-pager" data-kq-pager="LIST-ID" hidden>. */
+.kq-pager { margin-top: 1.5rem; }
+.kq-pager__list { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: .4rem; }
+.kq-pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  min-width: 2.75rem; height: 2.75rem; padding: 0 .75rem;
+  border: 2px solid var(--kq-navy); border-radius: var(--kq-radius); background: #fff; cursor: pointer;
+  color: var(--kq-navy); font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.kq-pager__btn:hover:not(:disabled):not([aria-current]) { background: var(--kq-navy); color: #fff; }
+.kq-pager__btn[aria-current="page"] { border-color: var(--kq-blue); background: var(--kq-blue); color: #fff; cursor: default; }
+.kq-pager__btn--step { padding-inline: .9rem; }
+.kq-pager__btn--step span[aria-hidden] { font-size: 1.35rem; line-height: 1; transform: translateY(-.06em); }
+.kq-pager__btn:disabled { opacity: .35; cursor: default; }
+.kq-pager__gap { min-width: 1.25rem; color: var(--kq-navy); font-weight: 700; text-align: center; }
+@media (max-width: 40rem) {
+  .kq-pager { margin-top: 1.25rem; }
+  .kq-pager__list { gap: .25rem; }
+  .kq-pager__btn { min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; }
+  .kq-pager__btn--step { padding-inline: 0; }
+  .kq-pager__word { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+
+/* 24. Footer -------------------------------------------------------------------
+   Four columns on navy (logo on a white chip + text + button / Company /
+   Services / Contact with socials), then a bar: copyright left, rating and
+   credential marks right. */
+.kq-footer { border-top: 4px solid var(--kq-blue); background: var(--kq-navy); color: var(--kq-on-dark); font-size: .95rem; }
+.kq-footer :where(a:not(.kq-btn)) { color: inherit; text-decoration: none; }
+.kq-footer__grid {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem clamp(1.5rem, 1rem + 2vw, 3rem); padding-block: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+}
+.kq-footer__brand { display: grid; gap: .9rem; justify-items: start; align-content: start; }
+.kq-footer__logo { display: inline-flex; padding: .45rem .7rem; border-radius: var(--kq-radius); background: #fff; line-height: 0; }   /* white chip */
+.kq-footer__logo img { width: auto; height: 4.5rem; }
+.kq-footer__about { max-width: 26rem; color: var(--kq-on-dark); line-height: 1.6; }
+.kq-footer__brand .kq-btn { min-height: 2.9rem; padding: .55rem 1.25rem; font-size: 1rem; }
+.kq-footer__heading { margin-bottom: .8rem; color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; }
+.kq-footer__heading::after { content: ""; display: block; width: 1.6rem; height: 2px; margin-top: .5rem; background: var(--kq-blue-400); }
+.kq-footer__links { display: grid; gap: .1rem; }
+.kq-footer__links a { display: inline-block; padding: .25rem 0; color: var(--kq-on-dark); transition: color .15s ease; }
+.kq-footer__links a:hover, .kq-footer__links a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.kq-footer__contact { display: grid; gap: .7rem; }
+.kq-footer__contact li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: .6rem; align-items: start; line-height: 1.45; }
+.kq-footer__contact svg { width: 1.05rem; height: 1.05rem; margin-top: .15rem; fill: none; stroke: var(--kq-blue-300); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kq-footer__contact a { color: #fff; font-weight: 700; }
+.kq-footer__contact a:hover, .kq-footer__contact a:focus-visible { color: var(--kq-blue-300); text-decoration: underline; text-underline-offset: .2em; }
+.kq-footer__socials { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.kq-footer__socials a { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--kq-line-dark); border-radius: var(--kq-radius); color: #fff; transition: background-color .15s ease, border-color .15s ease; }
+.kq-footer__socials a:hover, .kq-footer__socials a:focus-visible { border-color: var(--kq-blue); background: var(--kq-blue); }
+.kq-footer__socials svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kq-footer__socials .kq-footer__solid { width: 1.15rem; height: 1.15rem; fill: currentColor; stroke: none; }
+.kq-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--kq-line-dark); font-size: .86rem; }
+.kq-footer__marks { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.kq-footer__mark { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .3rem .7rem; border: 1px solid var(--kq-line-dark); border-radius: var(--kq-radius); color: #fff; font-size: .84rem; font-weight: 700; white-space: nowrap; }
+a.kq-footer__mark:hover, a.kq-footer__mark:focus-visible { border-color: var(--kq-blue-300); }
+.kq-footer__mark > img, .kq-footer__mark > .kq-footer__g { width: 1.15rem; height: 1.15rem; flex: none; object-fit: contain; }
+.kq-footer__mark > svg:not(.kq-footer__g) { width: 1rem; height: 1rem; flex: none; fill: none; stroke: var(--kq-blue-300); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kq-footer__star { color: var(--kq-star); }
+@media (max-width: 62rem) {
+  .kq-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kq-footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 36rem) {
+  .kq-footer__grid { gap: 1.4rem 1rem; }
+  .kq-footer__col--contact { grid-column: 1 / -1; }
+  .kq-footer__logo img { height: 4rem; }
+  .kq-footer__bar { flex-direction: column-reverse; align-items: flex-start; }
+  .kq-footer__marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .kq-footer__marks li { display: flex; }
+  .kq-footer__mark { flex: 1; justify-content: center; }
+}
+
+
+/* 25. Reduced motion ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kq-btn, .kq-svc, .kq-svc__img, .kq-svc::after, .kq-svc__more svg, .kq-project img, .kq-card, .kq-link svg, .kq-faqlist__icon, .kq-faqlist__icon::after, .kq-faqmore__link svg { transition: none; }
+  .kq-svc:hover, .kq-svc:hover .kq-svc__img, .kq-project:hover img { transform: none; }
+}
+
+/* Paged lists: when the pager scrolls back to the top, land below the sticky header */
+[data-kq-pages] { scroll-margin-top: calc(var(--kq-header-h) + 1rem); }
