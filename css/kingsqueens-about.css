@@ -5,7 +5,7 @@
    come from the kit. Body copy is black (--kq-text), never grey.
 
    CONTENTS
-     1. Hero (light ground, copy left, crew photo on an offset blue block)
+     1. Hero (full job photo behind a light navy layer, copy on top)
      2. Who we are (photo collage + story + facts)
      3. Built for Queens (two panels + photo)
      4. Our approach (navy: tall photo + four numbered points)
@@ -17,40 +17,45 @@
    ========================================================================== */
 
 /* 1. Hero ------------------------------------------------------------------
-   Light ground (sky fading to white), breadcrumb, kicker, two-line H1, lede,
-   Estimate + Call, then three facts between hairlines. The crew photo sits
-   on a solid blue block offset bottom left. The header is sticky, so no
-   top offset. */
+   The job photo fills the whole hero above the fold, behind the text, under
+   a navy layer light enough to see the roof: the wide aerial on desktop and
+   tablets, the crew on the roof walkway on phones. Breadcrumb, kicker,
+   two-line H1, lede, Estimate + Call, then three facts between hairlines.
+   The header is sticky, so no top offset. */
 .kq-ab-hero {
-  position: relative; overflow: hidden;
-  padding-block: clamp(1.25rem, .5rem + 2.2vh, 2.5rem) clamp(1.5rem, .75rem + 2.2vh, 2.75rem);
-  border-bottom: 1px solid var(--kq-line);
-  background: linear-gradient(180deg, var(--kq-sky) 0%, #fff 100%);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: min(calc(100svh - var(--kq-header-h) - 3rem), 46rem);
+  padding-block: clamp(1.5rem, .75rem + 2.5vh, 3rem) clamp(1.75rem, 1rem + 2.5vh, 3.25rem);
+  background: var(--kq-navy); color: var(--kq-on-dark);
 }
-.kq-ab-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 1rem + 2.4vw, 4rem); align-items: center; }
-.kq-ab-hero__copy { min-width: 0; }
+.kq-ab-hero__bg { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--kq-navy); }
+.kq-ab-hero__bg picture { display: contents; }
+.kq-ab-hero__bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.kq-ab-hero__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 26, 61, .35) 0%, rgba(7, 26, 61, 0) 30%),
+    linear-gradient(90deg, rgba(7, 26, 61, .84) 0%, rgba(7, 26, 61, .64) 48%, rgba(7, 26, 61, .22) 100%);
+}
+.kq-ab-hero::after { content: ""; position: absolute; left: 0; bottom: 0; width: min(18rem, 40%); height: 4px; background: var(--kq-blue-400); }
+.kq-ab-hero__inner { display: block; }
+.kq-ab-hero__copy { min-width: 0; max-width: 42rem; text-shadow: 0 1px 3px rgba(7, 26, 61, .55), 0 2px 18px rgba(7, 26, 61, .6); }
 .kq-ab-hero .kq-crumbs { margin-bottom: 1.5rem; }
-.kq-ab-hero .kq-crumbs li { color: var(--kq-text); }
-.kq-ab-hero .kq-crumbs li + li::before { color: var(--kq-line-strong); }
-.kq-ab-hero .kq-crumbs a { color: var(--kq-navy); font-weight: 700; }
-.kq-ab-hero h1 { font-size: clamp(2.2rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.06; letter-spacing: -.022em; }
-.kq-ab-hero__lede { max-width: 54ch; margin-top: 1rem; color: var(--kq-text); font-size: var(--kq-fs-lede); line-height: 1.6; text-wrap: pretty; }
-.kq-ab-hero__actions { margin-top: 1.5rem; }
-.kq-ab-hero__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; border-block: 1px solid var(--kq-line); }
+.kq-ab-hero .kq-crumbs li { color: #fff; }
+.kq-ab-hero .kq-crumbs li + li::before { color: rgba(255, 255, 255, .6); }
+.kq-ab-hero .kq-crumbs a { color: #fff; font-weight: 700; }
+.kq-ab-hero .kq-crumbs [aria-current] { color: var(--kq-blue-300); font-weight: 700; }
+.kq-ab-hero h1 { color: #fff; font-size: clamp(2.2rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.06; letter-spacing: -.022em; }
+.kq-ab-hero__lede { max-width: 54ch; margin-top: 1rem; color: #fff; font-size: var(--kq-fs-lede); line-height: 1.6; text-wrap: pretty; }
+.kq-ab-hero__actions { margin-top: 1.5rem; text-shadow: none; }
+.kq-ab-hero__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; border-block: 1px solid rgba(255, 255, 255, .3); }
 .kq-ab-hero__facts li { min-width: 0; padding: .8rem 1rem; }
 .kq-ab-hero__facts li:first-child { padding-left: 0; }
-.kq-ab-hero__facts li + li { border-left: 1px solid var(--kq-line); }
-.kq-ab-hero__facts strong { display: block; color: var(--kq-navy); font-size: 1rem; line-height: 1.3; }
-.kq-ab-hero__facts span { display: block; margin-top: .15rem; color: var(--kq-text); font-size: var(--kq-fs-xs); line-height: 1.4; }
-
-.kq-ab-hero__media { position: relative; z-index: 0; min-width: 0; margin: 0 0 .75rem .75rem; }
-/* Solid blue block offset behind the photo (no pattern). */
-.kq-ab-hero__media::before { content: ""; position: absolute; z-index: -1; left: -.75rem; bottom: -.75rem; width: 42%; height: 46%; background: var(--kq-blue); }
-.kq-ab-hero__media img {
-  width: 100%; height: clamp(17rem, calc(100svh - var(--kq-header-h) - 12rem), 31rem);
-  object-fit: cover; object-position: 50% 42%; border-radius: var(--kq-leaf); box-shadow: var(--kq-shadow-card);
-}
-.kq-ab-hero__media figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .4rem .75rem; border-radius: var(--kq-radius); background: var(--kq-navy); color: #fff; font-size: var(--kq-fs-xs); font-weight: 700; line-height: 1.3; }
+.kq-ab-hero__facts li + li { border-left: 1px solid rgba(255, 255, 255, .3); }
+.kq-ab-hero__facts strong { display: block; color: #fff; font-size: 1rem; line-height: 1.3; }
+.kq-ab-hero__facts span { display: block; margin-top: .15rem; color: var(--kq-on-dark); font-size: var(--kq-fs-xs); line-height: 1.4; }
+.kq-ab-hero :focus-visible { outline-color: #fff; }
 
 
 /* 2. Who we are -------------------------------------------------------------
@@ -115,22 +120,21 @@
 .kq-ab-approach__actions { margin-top: 1.5rem; }
 
 
-/* 5. Services: compact link tiles (3 x 2) ------------------------------------ */
+/* 5. Services: compact tiles (3 x 2) ------------------------------------------
+   Two links per tile, the rest is not clickable: the service name goes to
+   its service page and the blue "Free Estimate" button goes to Contact Us. */
 .kq-ab-svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.kq-ab-svc li { display: flex; min-width: 0; }
-.kq-ab-svc__link {
-  display: flex; align-items: center; gap: 1rem; width: 100%;
-  padding: 1.05rem 1.15rem; border: 1px solid var(--kq-line); border-left: 3px solid var(--kq-line-strong); border-radius: var(--kq-leaf);
-  background: #fff; color: inherit; text-decoration: none;
-  transition: border-color .2s, background-color .2s, box-shadow .2s;
+.kq-ab-svc__item {
+  display: flex; align-items: flex-start; gap: 1rem; min-width: 0;
+  padding: 1.05rem 1.15rem; border: 1px solid var(--kq-line); border-left: 3px solid var(--kq-blue); border-radius: var(--kq-leaf);
+  background: #fff;
 }
-.kq-ab-svc__body { display: block; flex: 1; min-width: 0; }
-.kq-ab-svc__body strong { display: block; color: var(--kq-navy); font-size: 1.0625rem; line-height: 1.3; }
-.kq-ab-svc__body span { display: block; margin-top: .15rem; color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.45; }
-.kq-ab-svc__arrow { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: var(--kq-blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-.kq-ab-svc__link:hover, .kq-ab-svc__link:focus-visible { border-color: var(--kq-blue-100); border-left-color: var(--kq-blue); background: var(--kq-sky); box-shadow: var(--kq-shadow-sm); }
-.kq-ab-svc__link:hover strong { color: var(--kq-blue); }
-.kq-ab-svc__link:hover .kq-ab-svc__arrow { transform: translateX(3px); }
+.kq-ab-svc__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0; height: 100%; }
+.kq-ab-svc__name { font-size: 1.0625rem; line-height: 1.3; }
+.kq-ab-svc__name a { color: var(--kq-navy); text-decoration: underline; text-decoration-color: var(--kq-blue-100); text-decoration-thickness: 2px; text-underline-offset: .22em; transition: color .15s ease, text-decoration-color .15s ease; }
+.kq-ab-svc__name a:hover, .kq-ab-svc__name a:focus-visible { color: var(--kq-blue); text-decoration-color: currentColor; }
+.kq-ab-svc__body p { margin-top: .15rem; margin-bottom: .75rem; color: var(--kq-text); font-size: var(--kq-fs-small); line-height: 1.45; }
+.kq-ab-svc__est { margin-top: auto; min-height: 2.5rem; padding: .45rem .95rem; font-size: .9375rem; }
 
 
 /* 6. Why choose us --------------------------------------------------------- */
@@ -215,10 +219,7 @@
 }
 
 @media (max-width: 60rem) {
-  .kq-ab-hero__inner { grid-template-columns: minmax(0, 1fr); }
-  /* The photo leads on tablets and phones. */
-  .kq-ab-hero__media { order: -1; max-width: 40rem; }
-  .kq-ab-hero__media img { height: auto; aspect-ratio: 16 / 9; }
+  .kq-ab-hero { min-height: 0; }
   .kq-ab-story__inner { grid-template-columns: minmax(0, 1fr); }
   .kq-ab-collage { grid-template-rows: repeat(2, clamp(8rem, 24vw, 12rem)); }
   .kq-ab-approach__inner { grid-template-columns: minmax(0, 1fr); }
@@ -227,10 +228,13 @@
 }
 
 @media (max-width: 40rem) {
+  .kq-ab-hero { padding-block: 1.5rem 2.25rem; }
+  .kq-ab-hero__bg img { object-position: center 40%; }
+  .kq-ab-hero__bg::after { background: linear-gradient(180deg, rgba(7, 26, 61, .66) 0%, rgba(7, 26, 61, .55) 50%, rgba(7, 26, 61, .72) 100%); }
   .kq-ab-hero .kq-crumbs { margin-bottom: .75rem; }
   .kq-ab-hero__facts { grid-template-columns: minmax(0, 1fr); }
   .kq-ab-hero__facts li, .kq-ab-hero__facts li:first-child { padding: .6rem 0; }
-  .kq-ab-hero__facts li + li { border-left: 0; border-top: 1px solid var(--kq-line); }
+  .kq-ab-hero__facts li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .3); }
 
   .kq-ab-collage { grid-template-rows: repeat(2, 7.5rem); gap: .6rem; }
   .kq-ab-facts { gap: .6rem; }
@@ -244,7 +248,7 @@
   .kq-ab-steps { grid-template-columns: minmax(0, 1fr); }
 
   .kq-ab-svc { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-  .kq-ab-svc__link { padding: .85rem 1rem; gap: .85rem; }
+  .kq-ab-svc__item { padding: .85rem 1rem; gap: .85rem; }
 
   .kq-ab-point { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .kq-ab-point .kq-ico { grid-row: auto; }

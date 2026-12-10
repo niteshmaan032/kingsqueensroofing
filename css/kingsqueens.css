@@ -92,7 +92,10 @@
 /* 2. Base and helpers ------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; max-width: 100%; overflow-x: hidden; }
+/* Smooth scroll only once the visitor is using the page, so Back and reload
+   restore the old position instantly instead of animating from the top. */
+html:focus-within { scroll-behavior: smooth; }
 section[id], [id="hero-form"], [id="contact-form"] { scroll-margin-top: calc(var(--kq-header-h) + .75rem); }
 body {
   margin: 0;
@@ -379,12 +382,12 @@ svg use { pointer-events: none; }
   .kq-header__call .kq-btn__icon { width: 1.25rem; height: 1.25rem; }
 }
 
-/* Services mega dropdown: four columns (Roofing / Flat Roof Systems /
-   Repairs & Care / Siding & More), icon + name only, then a foot strip with
-   Open 24/7, Licensed & insured and a Free Estimate button. */
+/* Roofing mega dropdown: three columns (Roofing / Repair & Replace /
+   Flat Systems & Care), icon + name only, then a foot strip with Open 24/7,
+   Licensed & insured and a Free Estimate button (blue, navy on hover). */
 .kq-drop {
   position: absolute; top: 100%; left: 50%; z-index: 70; transform: translateX(-50%);
-  display: grid; grid-template-columns: repeat(4, max-content); gap: .25rem 2.25rem;
+  display: grid; grid-template-columns: repeat(3, max-content); gap: .25rem 2.5rem;
   width: max-content; max-width: calc(100vw - 2rem); padding: 1rem 1.5rem 0;
   border: 1px solid var(--kq-line); border-top: 0; border-radius: 0 0 var(--kq-radius) var(--kq-radius);
   background: #fff; color: var(--kq-text); box-shadow: var(--kq-shadow-menu);
@@ -412,7 +415,7 @@ svg use { pointer-events: none; }
 .kq-drop__mark { display: inline-flex; align-items: center; gap: .45rem; }
 .kq-drop__mark svg { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: var(--kq-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .kq-drop__foot .kq-btn { margin-left: auto; }
-/* Current page inside the dropdown: highlight the link and the Services item. */
+/* Current page inside the dropdown: highlight the link and the Roofing item. */
 .kq-nav__item:has(.kq-drop__link[aria-current="page"]) > .kq-nav__link { color: var(--kq-blue); font-weight: 700; box-shadow: inset 0 -3px 0 var(--kq-blue); }
 .kq-drop__link[aria-current="page"] { background: var(--kq-sky); color: var(--kq-blue); font-weight: 700; }
 @media (max-width: 88rem) {
@@ -547,20 +550,21 @@ svg use { pointer-events: none; }
 /* 13. Service photo tiles -----------------------------------------------------
    Six tiles, 3 x 2. The photo fills the tile; a number badge sits top left
    and the text sits on its own navy gradient at the bottom, so it reads
-   over any photo. The whole tile links to the free estimate.
+   over any photo. Two links only: the service name goes to its service
+   page and the blue "Get a Free Estimate" button goes to Contact Us. The
+   rest of the tile is not clickable.
    <ul class="kq-svcs kq-slider"><li class="kq-svc"><img class="kq-svc__img" …><span class="kq-svc__num" aria-hidden="true">01</span>
-     <div class="kq-svc__body"><h3 class="kq-svc__title">…</h3><p class="kq-svc__text">…</p><a class="kq-svc__more" href="contact-us.html" aria-label="…">Get a Free Estimate<svg aria-hidden="true"><use href="#kq-i-arrow"/></svg></a></div></li></ul> */
+     <div class="kq-svc__body"><h3 class="kq-svc__title"><a href="flat-roofing.html">…</a></h3><p class="kq-svc__text">…</p><a class="kq-svc__more" href="contact-us.html" aria-label="…">Get a Free Estimate<svg aria-hidden="true"><use href="#kq-i-arrow"/></svg></a></div></li></ul> */
 .kq-svcs { --tile-h: clamp(13rem, calc((100vh - 20rem) / 2), 17rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .kq-svc {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end;
   min-width: 0; height: var(--tile-h);
   border-radius: var(--kq-leaf); background: var(--kq-navy); box-shadow: var(--kq-shadow-sm);
-  transition: box-shadow .25s ease, transform .25s ease;
 }
-.kq-svc__img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.kq-svc__img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .kq-svc::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(7, 26, 61, .28) 0%, transparent 35%); }
-.kq-svc::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.5rem; height: 4px; background: var(--kq-blue-400); transition: width .35s ease; }
+.kq-svc::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.5rem; height: 4px; background: var(--kq-blue-400); }
 .kq-svc__num {
   position: absolute; top: .9rem; left: .9rem;
   display: inline-flex; align-items: center; justify-content: center; min-width: 2.6rem; height: 2.1rem; padding: 0 .55rem;
@@ -569,17 +573,21 @@ svg use { pointer-events: none; }
 }
 .kq-svc__body { display: flex; flex-direction: column; gap: .4rem; padding: 2.75rem 1.35rem 1.15rem; background: linear-gradient(180deg, rgba(7, 26, 61, 0) 0, rgba(7, 26, 61, .86) 2.6rem, rgba(7, 26, 61, .94) 100%); }
 .kq-svc__title { color: #fff; font-size: var(--kq-fs-h3); letter-spacing: -.015em; white-space: nowrap; overflow: hidden; }
+.kq-svc__title a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .15s ease, text-decoration-color .15s ease; }
+.kq-svc__title a:hover, .kq-svc__title a:focus-visible { color: var(--kq-blue-300); text-decoration-color: currentColor; }
+.kq-svc__title a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .kq-svc__text { min-height: 3em; color: rgba(255, 255, 255, .9); font-size: var(--kq-fs-small); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.kq-svc__more { display: inline-flex; align-self: flex-start; align-items: center; gap: .45rem; margin-top: .2rem; color: #fff; font-size: var(--kq-fs-small); font-weight: 700; text-decoration: none; }
-.kq-svc__more svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: var(--kq-blue-300); stroke-width: 2.4; transition: transform .2s; }
-.kq-svc__more::before { content: ""; position: absolute; inset: 0; z-index: 1; }     /* whole tile is clickable */
-.kq-svc__more:focus-visible { outline: none; }
-.kq-svc:focus-within { outline: 3px solid var(--kq-blue); outline-offset: 3px; }
-.kq-svc:hover { box-shadow: var(--kq-shadow-card); transform: translateY(-3px); }
-.kq-svc:hover .kq-svc__img { transform: scale(1.06); }
-.kq-svc:hover::after { width: 100%; }
-.kq-svc:hover .kq-svc__more { color: var(--kq-blue-300); }
-.kq-svc:hover .kq-svc__more svg { transform: translateX(4px); }
+/* The estimate link is a small brand-blue button (blue at rest, navy on hover). */
+.kq-svc__more {
+  display: inline-flex; align-self: flex-start; align-items: center; gap: .45rem; margin-top: .35rem;
+  min-height: 2.5rem; padding: .45rem .95rem; border-radius: var(--kq-radius); background: var(--kq-blue);
+  color: #fff; font-size: var(--kq-fs-small); font-weight: 700; line-height: 1.2; text-decoration: none;
+  transition: background-color .2s ease;
+}
+.kq-svc__more svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.4; transition: transform .2s; }
+.kq-svc__more:hover, .kq-svc__more:focus-visible { background: var(--kq-navy); }
+.kq-svc__more:hover svg, .kq-svc__more:focus-visible svg { transform: translateX(3px); }
+.kq-svc__more:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 75rem) {
   .kq-svc__text { -webkit-line-clamp: 3; min-height: 4.5em; }
   .kq-svc__body { padding-inline: 1.1rem; }
@@ -587,7 +595,6 @@ svg use { pointer-events: none; }
 @media (max-width: 60rem) { .kq-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); --tile-h: 15rem; } }
 @media (max-width: 40rem) {
   .kq-svcs { --tile-h: 19rem; }
-  .kq-svc:hover { transform: none; }
 }
 
 
@@ -861,29 +868,29 @@ a.kq-contact__value:hover, a.kq-contact__value:focus-visible { color: var(--kq-b
 .kq-footer :where(a:not(.kq-btn)) { color: inherit; text-decoration: none; }
 .kq-footer__grid {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 1.5rem clamp(1.5rem, 1rem + 2vw, 3rem); padding-block: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  gap: 1.25rem clamp(1.5rem, 1rem + 2vw, 3rem); padding-block: clamp(1.25rem, 1rem + 1vw, 2rem);
 }
-.kq-footer__brand { display: grid; gap: .9rem; justify-items: start; align-content: start; }
+.kq-footer__brand { display: grid; gap: .75rem; justify-items: start; align-content: start; }
 .kq-footer__logo { display: inline-flex; padding: .45rem .7rem; border-radius: var(--kq-radius); background: #fff; line-height: 0; }   /* white chip */
-.kq-footer__logo img { width: auto; height: 4.5rem; }
-.kq-footer__about { max-width: 26rem; color: var(--kq-on-dark); line-height: 1.6; }
-.kq-footer__brand .kq-btn { min-height: 2.9rem; padding: .55rem 1.25rem; font-size: 1rem; }
-.kq-footer__heading { margin-bottom: .8rem; color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; }
+.kq-footer__logo img { width: auto; height: 3.5rem; }
+.kq-footer__about { max-width: 28rem; color: var(--kq-on-dark); line-height: 1.55; }
+.kq-footer__brand .kq-btn { min-height: 2.75rem; padding: .5rem 1.2rem; font-size: 1rem; }
+.kq-footer__heading { margin-bottom: .6rem; color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; }
 .kq-footer__heading::after { content: ""; display: block; width: 1.6rem; height: 2px; margin-top: .5rem; background: var(--kq-blue-400); }
 .kq-footer__links { display: grid; gap: .1rem; }
-.kq-footer__links a { display: inline-block; padding: .25rem 0; color: var(--kq-on-dark); transition: color .15s ease; }
+.kq-footer__links a { display: inline-block; padding: .15rem 0; color: var(--kq-on-dark); transition: color .15s ease; }
 .kq-footer__links a:hover, .kq-footer__links a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
-.kq-footer__contact { display: grid; gap: .7rem; }
+.kq-footer__contact { display: grid; gap: .55rem; }
 .kq-footer__contact li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: .6rem; align-items: start; line-height: 1.45; }
 .kq-footer__contact svg { width: 1.05rem; height: 1.05rem; margin-top: .15rem; fill: none; stroke: var(--kq-blue-300); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .kq-footer__contact a { color: #fff; font-weight: 700; }
 .kq-footer__contact a:hover, .kq-footer__contact a:focus-visible { color: var(--kq-blue-300); text-decoration: underline; text-underline-offset: .2em; }
-.kq-footer__socials { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.kq-footer__socials { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
 .kq-footer__socials a { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--kq-line-dark); border-radius: var(--kq-radius); color: #fff; transition: background-color .15s ease, border-color .15s ease; }
 .kq-footer__socials a:hover, .kq-footer__socials a:focus-visible { border-color: var(--kq-blue); background: var(--kq-blue); }
 .kq-footer__socials svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .kq-footer__socials .kq-footer__solid { width: 1.15rem; height: 1.15rem; fill: currentColor; stroke: none; }
-.kq-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--kq-line-dark); font-size: .86rem; }
+.kq-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: .8rem; border-top: 1px solid var(--kq-line-dark); font-size: .86rem; }
 .kq-footer__marks { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .kq-footer__mark { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .3rem .7rem; border: 1px solid var(--kq-line-dark); border-radius: var(--kq-radius); color: #fff; font-size: .84rem; font-weight: 700; white-space: nowrap; }
 a.kq-footer__mark:hover, a.kq-footer__mark:focus-visible { border-color: var(--kq-blue-300); }
@@ -897,7 +904,7 @@ a.kq-footer__mark:hover, a.kq-footer__mark:focus-visible { border-color: var(--k
 @media (max-width: 36rem) {
   .kq-footer__grid { gap: 1.4rem 1rem; }
   .kq-footer__col--contact { grid-column: 1 / -1; }
-  .kq-footer__logo img { height: 4rem; }
+  .kq-footer__logo img { height: 3.25rem; }
   .kq-footer__bar { flex-direction: column-reverse; align-items: flex-start; }
   .kq-footer__marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .kq-footer__marks li { display: flex; }
@@ -907,9 +914,9 @@ a.kq-footer__mark:hover, a.kq-footer__mark:focus-visible { border-color: var(--k
 
 /* 25. Reduced motion ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .kq-btn, .kq-svc, .kq-svc__img, .kq-svc::after, .kq-svc__more svg, .kq-project img, .kq-card, .kq-link svg, .kq-faqlist__icon, .kq-faqlist__icon::after, .kq-faqmore__link svg { transition: none; }
-  .kq-svc:hover, .kq-svc:hover .kq-svc__img, .kq-project:hover img { transform: none; }
+  html, html:focus-within { scroll-behavior: auto; }
+  .kq-btn, .kq-svc__more, .kq-svc__more svg, .kq-svc__title a, .kq-project img, .kq-card, .kq-link svg, .kq-faqlist__icon, .kq-faqlist__icon::after, .kq-faqmore__link svg { transition: none; }
+  .kq-svc__more:hover svg, .kq-project:hover img { transform: none; }
 }
 
 /* Paged lists: when the pager scrolls back to the top, land below the sticky header */

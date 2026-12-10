@@ -9,6 +9,7 @@
      4. FAQ, one open at once  [data-accordion] > details
      5. Hero video             .kq-hero__video (paused for reduced motion)
      6. Pager                  [data-kq-pages] list + nav[data-kq-pager]
+     7. Back button            keeps the visitor's place when they come back
    ========================================================================== */
 (function () {
   'use strict';
@@ -260,6 +261,7 @@
       var per = parseInt(s.list.getAttribute('data-kq-pages'), 10) || 6;
       var items = Array.prototype.slice.call(s.list.children);
       var set = items.filter(function (el) { return !el.hasAttribute('data-kq-out'); });
+      s.total = set.length;
       s.pages = Math.max(1, Math.ceil(set.length / per));
       s.page = Math.min(Math.max(1, s.page), s.pages);
       var first = (s.page - 1) * per;
@@ -284,10 +286,12 @@
     }
 
     function build(s) {
+      // The boxed pager shows even when everything fits on one page
+      // (‹ Prev 1 Next ›, both arrows disabled); only an empty list hides it.
       var nav = s.nav;
-      nav.hidden = s.pages < 2;
+      nav.hidden = !s.total;
       nav.textContent = '';
-      if (s.pages < 2) return;
+      if (!s.total) return;
       var ul = document.createElement('ul');
       ul.className = 'kq-pager__list';
       ul.appendChild(button(s, '<span aria-hidden="true">&lsaquo;</span><span class="kq-pager__word">Prev</span>', s.page - 1,
@@ -336,6 +340,57 @@
         state.forEach(function (s) { if (s.list === list) goTo(s, n); });
       }
     };
+  }());
+
+
+  /* 7. Back button ----------------------------------------------------------
+     A visitor clicks an estimate button, opens Contact Us and presses Back:
+     they must land where they were. The browser restores the scroll spot
+     on load, but the reviews widget draws a moment later and pushes the
+     page down. So on leaving we note which section sits across the middle
+     of the screen and where its top was; on a Back visit (not one restored
+     whole from the back/forward cache) we put that section back in the
+     same place each time something above it changes size, for a few
+     seconds, and stop as soon as the visitor scrolls or taps. */
+  (function keepPlaceOnBack() {
+    var KEY = 'kq-place:' + location.pathname;
+    function blocks() { return $$('main > section, main > div, footer'); }
+    function store(value) { try { if (value) sessionStorage.setItem(KEY, value); else sessionStorage.removeItem(KEY); } catch (e) {} }
+
+    window.addEventListener('pagehide', function () {
+      if (window.scrollY < 2) { store(null); return; }
+      var list = blocks(), mid = window.innerHeight / 2;
+      for (var i = 0; i < list.length; i++) {
+        var box = list[i].getBoundingClientRect();
+        if (box.bottom > mid) { store(JSON.stringify({ i: i, top: box.top })); return; }
+      }
+      store(null);
+    });
+
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (!nav || nav.type !== 'back_forward') return;
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!saved) return;
+
+    var active = true;
+    function stop() { active = false; }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+      window.addEventListener(type, stop, { passive: true, once: true });
+    });
+    function settle() {
+      if (!active) return;
+      var el = blocks()[saved.i];
+      if (!el) return;
+      var shift = el.getBoundingClientRect().top - saved.top;
+      if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+    }
+    window.addEventListener('load', settle);
+    if ('ResizeObserver' in window) {
+      var watch = new ResizeObserver(settle);
+      watch.observe(document.body);
+      window.setTimeout(function () { watch.disconnect(); active = false; }, 8000);
+    }
   }());
 
 }());

@@ -1,7 +1,8 @@
 /* ==========================================================================
    Royal Roofing Queens: flat-roofing.html
    Loads after css/kingsqueens.css and only uses its tokens. Prefix kq-fr-.
-    1. Hero: navy page hero, sub-line after a rule, rating cards, framed photo
+    1. Hero: full job photo behind a light navy layer, sub-line after a
+       rule, rating cards
     2. Services: crew photo + ruled two-column service list
     3. Who we work for: copy + drawn street with numbered callouts
     4. Flat roof systems: three spec cards topped by job photos
@@ -10,6 +11,7 @@
     7. Repair & maintenance: ruled list + photo with a maintenance card
     8. Process: numbered steps
    10. Areas: three Queens zones
+   10b. Flat roofing in Queens: long keyword section (two columns)
    12. FAQ buttons
    13. Contact: details row + map | form card
    ========================================================================== */
@@ -17,28 +19,37 @@
 .kq-fr-hero :focus-visible, .kq-fr-why :focus-visible { outline-color: #fff; }
 
 
-/* 1. Hero ------------------------------------------------------------------ */
-.kq-fr-hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem clamp(1.5rem, 1rem + 2.4vw, 4rem); }
+/* 1. Hero ------------------------------------------------------------------
+   The photo fills the whole hero above the fold, behind the text, under a
+   navy layer light enough to see the roof: the overhead flat roof on
+   desktop and tablets, the crew sealing a seam on phones. */
+.kq-fr-hero { display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - var(--kq-header-h) - 3rem), 46rem); padding-block: clamp(1.5rem, .75rem + 2.5vh, 3rem) clamp(1.75rem, 1rem + 2.5vh, 3.25rem); }
+.kq-fr-hero__bg { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--kq-navy); }
+.kq-fr-hero__bg picture { display: contents; }
+.kq-fr-hero__bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.kq-fr-hero__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 26, 61, .35) 0%, rgba(7, 26, 61, 0) 30%),
+    linear-gradient(90deg, rgba(7, 26, 61, .84) 0%, rgba(7, 26, 61, .64) 48%, rgba(7, 26, 61, .22) 100%);
+}
+.kq-fr-hero__inner { grid-template-columns: minmax(0, 1fr); }
+.kq-fr-hero .kq-phero__copy { max-width: 42rem; text-shadow: 0 1px 3px rgba(7, 26, 61, .55), 0 2px 18px rgba(7, 26, 61, .6); }
+.kq-fr-hero__actions, .kq-fr-hero__proof { text-shadow: none; }
 .kq-fr-hero h1 { font-size: clamp(2.1rem, 1.3rem + 1.9vw, 3.1rem); line-height: 1.06; letter-spacing: -.025em; }
 .kq-fr-hero .kq-fr-hero__sub { display: flex; align-items: center; gap: .85rem; max-width: none; margin-top: .6rem; color: var(--kq-blue-300); font-size: clamp(1.1rem, .95rem + .4vw, 1.35rem); font-weight: 300; line-height: 1.3; }
 .kq-fr-hero__sub::before { content: ""; width: 2.5rem; height: 2px; flex: none; background: var(--kq-blue-300); }
-.kq-fr-hero .kq-fr-hero__text { max-width: 56ch; margin-top: 1rem; color: var(--kq-on-dark); font-weight: 300; }
+.kq-fr-hero .kq-fr-hero__text { max-width: 56ch; margin-top: 1rem; color: #fff; font-weight: 300; }
 .kq-fr-hero__actions { margin-top: 1.5rem; }
 .kq-fr-hero__proof { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; margin-top: 1.5rem; }
 .kq-fr-hero__proof .kq-rating { border-color: transparent; border-bottom-color: var(--kq-blue); }
 .kq-fr-hero__stat {
   display: flex; flex-direction: column; justify-content: center; min-height: 3.25rem; padding: .35rem 1rem;
   border: 1px solid var(--kq-line-dark); border-left: 3px solid var(--kq-blue-400); border-radius: var(--kq-radius);
-  background: rgba(255, 255, 255, .06); color: #fff; line-height: 1.1;
+  background: rgba(7, 26, 61, .78); color: #fff; line-height: 1.1;
 }
 .kq-fr-hero__stat strong { font-size: 1.125rem; }
 .kq-fr-hero__stat small { margin-top: .2rem; color: var(--kq-on-dark); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-/* The photo sits in a window with a thin offset frame behind it. */
-.kq-fr-hero__photo { position: relative; isolation: isolate; margin: 0 .75rem .75rem 0; }
-.kq-fr-hero__photo::before { content: ""; position: absolute; z-index: -1; inset: .75rem -.75rem -.75rem .75rem; border: 1px solid rgba(142, 174, 255, .55); border-radius: var(--kq-leaf); }
-.kq-fr-hero__photo img { width: 100%; height: clamp(17rem, 40vh, 23rem); object-fit: cover; object-position: center 48%; border-radius: var(--kq-leaf); box-shadow: var(--kq-shadow-float); }
-.kq-fr-hero__photo figcaption { position: absolute; left: 0; bottom: 0; max-width: calc(100% - 2rem); padding: .6rem .9rem; border-top: 3px solid var(--kq-blue); border-radius: 0 0 0 4px; background: var(--kq-navy); color: #fff; font-size: var(--kq-fs-xs); font-weight: 700; line-height: 1.35; }
-.kq-fr-hero__caplabel { display: block; color: var(--kq-blue-300); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; }
 
 
 /* 2. Services: photo + ruled list ------------------------------------------ */
@@ -187,12 +198,19 @@
 .kq-fr-contact__form .kq-field--grow .kq-field__input--area { height: 100%; }
 
 
+/* 10b. Flat roofing in Queens: six short articles in two ruled columns ---- */
+.kq-fr-seo__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 1rem + 2.4vw, 4rem); border-top: 2px solid var(--kq-navy); }
+.kq-fr-seo__block { min-width: 0; padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--kq-line); }
+.kq-fr-seo__block h3 { font-size: 1.125rem; line-height: 1.3; }
+.kq-fr-seo__block p { margin-top: .45rem; color: var(--kq-text); line-height: 1.7; }
+.kq-fr-seo__block a { color: var(--kq-blue); font-weight: 700; white-space: nowrap; }
+
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
 /* Short desktop screens (e.g. 1366 x 650). */
 @media (min-width: 60.01rem) and (max-height: 780px) {
-  .kq-fr-hero__photo img { height: 19rem; }
   .kq-fr-hero .kq-fr-hero__text { margin-top: .75rem; }
   .kq-fr-hero__actions, .kq-fr-hero__proof { margin-top: 1.1rem; }
   .kq-fr-svc__item { padding-block: .7rem; }
@@ -214,9 +232,7 @@
   .kq-fr-zone__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 60rem) {
-  .kq-fr-hero__inner { grid-template-columns: minmax(0, 1fr); }
-  .kq-fr-hero__photo { max-width: 40rem; }
-  .kq-fr-hero__photo img { height: auto; aspect-ratio: 16 / 10; }
+  .kq-fr-hero { min-height: 0; }
   .kq-fr-types__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kq-fr-repair__inner { grid-template-columns: minmax(0, 1fr); }
   .kq-fr-repair__media { min-height: 0; }
@@ -242,8 +258,10 @@
   .kq-fr-hero__proof small { font-size: .5625rem; letter-spacing: .06em; }
   .kq-fr-hero__stat { align-items: center; padding: .35rem .4rem; border-left-width: 1px; border-top: 3px solid var(--kq-blue-400); text-align: center; }
   .kq-fr-hero__stat strong { font-size: .875rem; }
-  .kq-fr-hero__photo { margin: .25rem .6rem .6rem 0; }
-  .kq-fr-hero__photo::before { inset: .6rem -.6rem -.6rem .6rem; }
+  .kq-fr-hero { padding-block: 1.5rem 2.25rem; }
+  .kq-fr-hero__bg img { object-position: center 40%; }
+  .kq-fr-hero__bg::after { background: linear-gradient(180deg, rgba(7, 26, 61, .66) 0%, rgba(7, 26, 61, .55) 50%, rgba(7, 26, 61, .72) 100%); }
+  .kq-fr-seo__grid { grid-template-columns: minmax(0, 1fr); }
   .kq-fr-svc { grid-template-columns: minmax(0, 1fr); }
   .kq-fr-svc__item { padding-block: .8rem; }
   .kq-fr-block__art { height: 8.5rem; padding: .75rem .75rem .25rem; }

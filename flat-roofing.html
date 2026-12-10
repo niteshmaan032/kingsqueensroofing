@@ -24,9 +24,11 @@
 
   <link rel="preload" href="fonts/HelveticaNeueBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/HelveticaNeueMedium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="images/jobs/kq-job-aerial-white-roof-overhead.jpg" media="(min-width: 40.01rem)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/jobs/kq-job-crew-flat-seam.jpg" media="(max-width: 40rem)" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/kingsqueens.css?v=4">
-  <link rel="stylesheet" href="css/kingsqueens-flat-roofing.css?v=1">
+  <link rel="stylesheet" href="css/kingsqueens.css?v=5">
+  <link rel="stylesheet" href="css/kingsqueens-flat-roofing.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -36,7 +38,7 @@
     "name": "Royal Roofing Queens",
     "url": "https://niteshmaan032.github.io/kingsqueensroofing/",
     "logo": "https://niteshmaan032.github.io/kingsqueensroofing/images/kq-logo.png",
-    "image": "https://niteshmaan032.github.io/kingsqueensroofing/images/jobs/kq-job-aerial-apartment-roof-crew.jpg",
+    "image": "https://niteshmaan032.github.io/kingsqueensroofing/images/jobs/kq-job-aerial-white-roof-house.jpg",
     "telephone": "+1-718-489-4009",
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
@@ -54,7 +56,6 @@
     "sameAs": [
       "https://www.facebook.com/royalroofingqueens/",
       "https://www.instagram.com/royal_roofing_queens/",
-      "https://www.pinterest.com/Royal_roofing_queens_/",
       "https://x.com/royalroofingq"
     ]
   }
@@ -136,10 +137,9 @@
     <nav class="kq-nav" aria-label="Primary">
       <ul class="kq-nav__list">
         <li class="kq-nav__item"><a class="kq-nav__link" href="index.html">Home</a></li>
-        <li class="kq-nav__item"><a class="kq-nav__link" href="about-us.html">About Us</a></li>
 
         <li class="kq-nav__item kq-nav__item--mega">
-          <button class="kq-nav__link" type="button" aria-expanded="false" aria-controls="kq-drop-services">Services <svg class="kq-nav__chev" aria-hidden="true"><use href="#kq-i-chevron"/></svg></button>
+          <button class="kq-nav__link" type="button" aria-expanded="false" aria-controls="kq-drop-services">Roofing <svg class="kq-nav__chev" aria-hidden="true"><use href="#kq-i-chevron"/></svg></button>
           <div class="kq-drop" id="kq-drop-services" hidden>
             <div class="kq-drop__col">
               <p class="kq-drop__head">Roofing</p>
@@ -171,20 +171,10 @@
                 <li><a class="kq-drop__link" href="index.html#services"><svg aria-hidden="true"><use href="#kq-i-calendar"/></svg><span>Roof Maintenance</span></a></li>
               </ul>
             </div>
-            <div class="kq-drop__col">
-              <p class="kq-drop__head">Details &amp; Siding</p>
-              <ul class="kq-drop__list">
-                <li><a class="kq-drop__link" href="index.html#services"><svg aria-hidden="true"><use href="#kq-i-chimney"/></svg><span>Chimney Flashing Repair</span></a></li>
-                <li><a class="kq-drop__link" href="index.html#services"><svg aria-hidden="true"><use href="#kq-i-skylight"/></svg><span>Skylight Repair</span></a></li>
-                <li><a class="kq-drop__link" href="index.html#services"><svg aria-hidden="true"><use href="#kq-i-siding"/></svg><span>Siding</span></a></li>
-                <li><a class="kq-drop__link" href="index.html#services"><svg aria-hidden="true"><use href="#kq-i-gutter"/></svg><span>Gutters</span></a></li>
-                <li><a class="kq-drop__link" href="index.html#services"><svg aria-hidden="true"><use href="#kq-i-wall"/></svg><span>Masonry</span></a></li>
-              </ul>
-            </div>
             <p class="kq-drop__foot">
               <span class="kq-drop__mark"><svg aria-hidden="true"><use href="#kq-i-clock"/></svg>Open 24/7</span>
               <span class="kq-drop__mark"><svg aria-hidden="true"><use href="#kq-i-shield"/></svg>Licensed &amp; insured</span>
-              <a class="kq-btn kq-btn--navy kq-btn--sm" href="contact-us.html">Free Estimate <svg class="kq-btn__icon" aria-hidden="true"><use href="#kq-i-arrow"/></svg></a>
+              <a class="kq-btn kq-btn--blue kq-btn--sm" href="contact-us.html">Free Estimate <svg class="kq-btn__icon" aria-hidden="true"><use href="#kq-i-arrow"/></svg></a>
             </p>
           </div>
         </li>
@@ -192,6 +182,7 @@
         <li class="kq-nav__item"><a class="kq-nav__link" href="projects.html">Projects</a></li>
         <li class="kq-nav__item"><a class="kq-nav__link" href="faq.html">FAQ</a></li>
         <li class="kq-nav__item"><a class="kq-nav__link" href="blog.html">Blog</a></li>
+        <li class="kq-nav__item"><a class="kq-nav__link" href="about-us.html">About Us</a></li>
         <li class="kq-nav__item"><a class="kq-nav__link" href="contact-us.html">Contact Us</a></li>
       </ul>
     </nav>
@@ -208,8 +199,7 @@
     <nav aria-label="Mobile">
       <ul class="kq-drawer__list">
         <li><a class="kq-drawer__link" href="index.html">Home</a></li>
-        <li><a class="kq-drawer__link" href="about-us.html">About Us</a></li>
-        <li class="kq-drawer__label">Services</li>
+        <li class="kq-drawer__label">Roofing</li>
         <li class="kq-drawer__group">
           <button class="kq-drawer__link" type="button" aria-expanded="false" aria-controls="kq-sub-roofing">Roofing <svg class="kq-drawer__chev" aria-hidden="true"><use href="#kq-i-chevron"/></svg></button>
           <ul class="kq-drawer__sub" id="kq-sub-roofing" hidden>
@@ -240,19 +230,10 @@
             <li><a href="index.html#services">Roof Maintenance</a></li>
           </ul>
         </li>
-        <li class="kq-drawer__group">
-          <button class="kq-drawer__link" type="button" aria-expanded="false" aria-controls="kq-sub-siding">Details &amp; Siding <svg class="kq-drawer__chev" aria-hidden="true"><use href="#kq-i-chevron"/></svg></button>
-          <ul class="kq-drawer__sub" id="kq-sub-siding" hidden>
-            <li><a href="index.html#services">Chimney Flashing Repair</a></li>
-            <li><a href="index.html#services">Skylight Repair</a></li>
-            <li><a href="index.html#services">Siding</a></li>
-            <li><a href="index.html#services">Gutters</a></li>
-            <li><a href="index.html#services">Masonry</a></li>
-          </ul>
-        </li>
         <li><a class="kq-drawer__link" href="projects.html">Projects</a></li>
         <li><a class="kq-drawer__link" href="faq.html">FAQ</a></li>
         <li><a class="kq-drawer__link" href="blog.html">Blog</a></li>
+        <li><a class="kq-drawer__link" href="about-us.html">About Us</a></li>
         <li><a class="kq-drawer__link" href="contact-us.html">Contact Us</a></li>
       </ul>
       <div class="kq-drawer__actions">
@@ -266,11 +247,18 @@
 
 <main id="main">
 
-  <!-- ===== 1. Hero: navy page hero; copy, buttons and ratings left, framed crew photo right ===== -->
+  <!-- ===== 1. Hero: full job photo behind a light navy layer (overhead flat roof on desktop, the crew
+       sealing a flat roof seam on phones); copy, buttons, and ratings on top ===== -->
   <section class="kq-phero kq-fr-hero" id="hero" aria-labelledby="kq-fr-title">
+    <div class="kq-fr-hero__bg">
+      <picture>
+        <source media="(max-width: 40rem)" srcset="images/jobs/kq-job-crew-flat-seam.jpg" width="768" height="1024">
+        <img src="images/jobs/kq-job-aerial-white-roof-overhead.jpg" alt="Royal Roofing Queens flat roofing job: a new white flat roof and the crew sealing a seam" width="1600" height="866" fetchpriority="high">
+      </picture>
+    </div>
     <div class="kq-container kq-phero__inner kq-fr-hero__inner">
       <div class="kq-phero__copy">
-        <nav class="kq-crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#services">Services</a></li><li aria-current="page">Flat Roofing</li></ol></nav>
+        <nav class="kq-crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#services">Roofing</a></li><li aria-current="page">Flat Roofing</li></ol></nav>
         <h1 id="kq-fr-title">Flat Roofing in Queens</h1>
         <p class="kq-fr-hero__sub">Installation, Repair &amp; Replacement</p>
         <p class="kq-fr-hero__text">New flat roofs, repairs, and replacements for houses, apartment buildings, and stores, built to handle heavy rain, snow, and summer heat.</p>
@@ -284,10 +272,6 @@
           <li class="kq-fr-hero__stat"><strong>24/7</strong><small>Leak calls</small></li>
         </ul>
       </div>
-      <figure class="kq-fr-hero__photo">
-        <img src="images/jobs/kq-job-crew-roof-walkway.jpg" alt="Royal Roofing Queens crew in blue company hoodies working on a flat roof beside a glass skylight" width="768" height="1024" fetchpriority="high">
-        <figcaption><span class="kq-fr-hero__caplabel">On the job</span>Old roofing coming up around a skylight</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -325,7 +309,7 @@
     <div class="kq-container kq-fr-who__inner">
       <div class="kq-fr-who__copy">
         <p class="kq-kicker">Who we work for</p>
-        <h2 class="kq-title" id="kq-fr-who-title">Residential and Commercial Flat Roofing</h2>
+        <h2 class="kq-title" id="kq-fr-who-title">Residential and Commercial Flat Roofing in Queens</h2>
         <p class="kq-lede">All over Queens, flat roofs sit on attached homes, apartment buildings, storefronts, garages, and the back extensions of houses.</p>
         <p class="kq-fr-who__text">We work for homeowners, landlords, co-op and condo boards, and business owners. We go up and check the surface, seams, drains, and flashing first, then explain what we found and what we would do about it.</p>
         <ul class="kq-tags kq-fr-who__tags" aria-label="Who we work for"><li>Homeowners</li><li>Landlords</li><li>Co-op and condo boards</li><li>Property managers</li><li>Business owners</li></ul>
@@ -389,13 +373,13 @@
       <div class="kq-head kq-head--split">
         <div>
           <p class="kq-kicker">Flat roof systems</p>
-          <h2 class="kq-title" id="kq-fr-types-title">Which Flat Roof System Fits Your Building?</h2>
+          <h2 class="kq-title" id="kq-fr-types-title">Which Flat Roof System Fits Your Queens Building?</h2>
         </div>
         <p class="kq-lede">We install all three and coat roofs that are still in good shape. The right one depends on the building, how the roof drains, and how much it gets walked on.</p>
       </div>
       <div class="kq-fr-types__grid kq-slider">
         <article class="kq-card kq-fr-type">
-          <div class="kq-fr-type__media"><img src="images/jobs/kq-job-white-flat-roof-crew.jpg" alt="Royal Roofing Queens roofer working on a white flat roof with vents and skylights" width="1024" height="768" loading="lazy"></div>
+          <div class="kq-fr-type__media"><img src="images/jobs/kq-job-skylight-white-roof.jpg" alt="Skylight sealed into a white single-ply flat roof by Royal Roofing Queens" width="1600" height="1200" loading="lazy"></div>
           <div class="kq-card__body">
             <p class="kq-card__tag">White &middot; Single-ply</p>
             <h3 class="kq-card__title">TPO Roofing</h3>
@@ -409,7 +393,7 @@
           </div>
         </article>
         <article class="kq-card kq-fr-type">
-          <div class="kq-fr-type__media"><img src="images/jobs/kq-job-aerial-apartment-roofs.jpg" alt="Aerial view of a dark flat roof on an apartment building, with Royal Roofing Queens crews at work" width="1600" height="900" loading="lazy"></div>
+          <div class="kq-fr-type__media"><img src="images/jobs/kq-job-finished-flat-roof-sunset.jpg" alt="Finished flat roofs with roof hatches and skylights on attached homes, by Royal Roofing Queens" width="1200" height="1600" loading="lazy"></div>
           <div class="kq-card__body">
             <p class="kq-card__tag">Rubber &middot; Wide sheets</p>
             <h3 class="kq-card__title">EPDM Roofing</h3>
@@ -447,7 +431,7 @@
       <div class="kq-fr-signs__main">
         <div class="kq-head">
           <p class="kq-kicker">Warning signs</p>
-          <h2 class="kq-title" id="kq-fr-signs-title">Signs Your Flat Roof Needs Work</h2>
+          <h2 class="kq-title" id="kq-fr-signs-title">Signs Your Queens Flat Roof Needs Work</h2>
           <p class="kq-lede">Heavy rain, snow, summer sun, and freezing nights all wear on a flat roof. Most trouble starts small, and when it&rsquo;s caught early, a repair is often all the roof needs.</p>
         </div>
         <ul class="kq-fr-signs__list">
@@ -519,7 +503,7 @@
     <div class="kq-container kq-fr-repair__inner">
       <div class="kq-fr-repair__copy">
         <p class="kq-kicker">Repair &amp; maintenance</p>
-        <h2 class="kq-title" id="kq-fr-repair-title">Flat Roof Repair &amp; Maintenance</h2>
+        <h2 class="kq-title" id="kq-fr-repair-title">Flat Roof Repair &amp; Maintenance in Queens</h2>
         <p class="kq-lede">A small opening in a flat roof can soak the insulation and stain the ceilings long before you see a drip. We follow the water back to its source and seal the spot it comes from.</p>
         <ul class="kq-fr-repair__list" aria-label="Flat roof repairs we handle">
           <li><svg aria-hidden="true"><use href="#kq-i-drop"/></svg>Ponding water and blocked drains</li>
@@ -535,7 +519,7 @@
         </div>
       </div>
       <figure class="kq-fr-repair__media">
-        <img src="images/jobs/kq-job-crew-skylight-tearoff.jpg" alt="Royal Roofing Queens crew member in a blue company hoodie clearing old roofing beside a row of skylights" width="768" height="1024" loading="lazy">
+        <img src="images/jobs/kq-job-crew-roof-walkway.jpg" alt="Royal Roofing Queens crew in blue company hoodies clearing old roofing beside a glass skylight" width="768" height="1024" loading="lazy">
         <figcaption class="kq-fr-maint">
           <strong>Routine maintenance</strong>
           <ul class="kq-checks">
@@ -570,7 +554,7 @@
 
   <!-- ===== 9. CTA banner: job photo under a blue-to-navy layer, centred ===== -->
   <section class="kq-cta" id="estimate" aria-labelledby="kq-fr-cta-title">
-    <img class="kq-cta__bg" src="images/jobs/kq-job-aerial-flat-roof.jpg" alt="" width="1600" height="900" loading="lazy">
+    <img class="kq-cta__bg" src="images/jobs/kq-job-aerial-white-roof-house.jpg" alt="" width="1600" height="1066" loading="lazy">
     <div class="kq-container kq-cta__inner">
       <p class="kq-cta__eyebrow">Free estimate &middot; No obligation</p>
       <h2 class="kq-cta__title" id="kq-fr-cta-title">Need Flat Roof Work in Queens?</h2>
@@ -639,6 +623,45 @@
     </div>
   </section>
 
+  <!-- ===== 10b. Flat roofing in Queens: long keyword section (six short articles, two columns) ===== -->
+  <section class="kq-section kq-section--white kq-fr-seo" id="flat-roofing-queens" aria-labelledby="kq-fr-seo-title">
+    <div class="kq-container">
+      <div class="kq-head kq-head--split">
+        <div>
+          <p class="kq-kicker">Flat roofing in Queens</p>
+          <h2 class="kq-title" id="kq-fr-seo-title">Flat Roof Installation, Repair, and Replacement in Queens</h2>
+        </div>
+        <p class="kq-lede">What Queens homeowners, landlords, and property managers should know about flat roofs, and how Royal Roofing Queens keeps them watertight.</p>
+      </div>
+      <div class="kq-fr-seo__grid">
+        <article class="kq-fr-seo__block">
+          <h3>Why so many Queens buildings have flat roofs</h3>
+          <p>Walk down almost any block in Queens and you will see flat roofs: on the attached brick homes of Jackson Heights and Woodside, on the apartment buildings of Forest Hills, Rego Park, and Kew Gardens, and on the storefronts and mixed-use buildings of Flushing and Jamaica. A flat roof, really a low-slope roof, makes good use of a tight city lot, but it depends on a sound membrane, tight seams, and clear drainage to keep water out. Royal Roofing Queens installs, repairs, and replaces flat roofs on houses, attached homes, apartment buildings, and commercial properties across Queens.</p>
+        </article>
+        <article class="kq-fr-seo__block">
+          <h3>Flat roof systems we install in Queens</h3>
+          <p>Every flat roof starts with the building in front of us. TPO is a white single-ply membrane with heat-welded seams that reflects summer sun and helps keep top floors cooler. EPDM is a black rubber membrane laid in wide sheets with few seams, and it stays flexible through cold Queens winters. Modified bitumen goes down in layers with a granulated cap sheet that stands up to foot traffic, which suits roofs with bulkheads, rooftop units, and regular visits. A roof coating can seal and protect a flat roof that is still in fair shape. We explain each option in plain words and recommend the one that fits your roof, its drainage, and how the space below is used.</p>
+        </article>
+        <article class="kq-fr-seo__block">
+          <h3>Flat roof repair in Queens</h3>
+          <p>Most flat roof leaks in Queens start in the same few places: open seams, worn flashing at parapet walls and bulkheads, clogged drains and scuppers, and the curbs around skylights and roof hatches. Water can travel under the membrane before it shows up as a ceiling stain, so the drip is often nowhere near the opening. Our crews trace the water back to its source and seal the roof at that spot. When a leak can&rsquo;t wait, Royal Roofing Queens is open 24 hours a day, 7 days a week for emergency flat roof repair anywhere in Queens.</p>
+        </article>
+        <article class="kq-fr-seo__block">
+          <h3>When a Queens flat roof needs replacing</h3>
+          <p>A repair is usually the right call when the damage is in one area and the rest of the roof is sound. Replacement makes more sense when wear runs across the whole surface, leaks keep coming back after repairs, or water has soaked the insulation and reached the deck. On a flat roof replacement, we tear off the old layers, check the deck and replace any damaged wood, then install the new roof with the flashing, drains, and edges sealed. Heavy rain, snow, and hot summers all wear on Queens roofs, and a well-built new roof is the way to stop chasing leaks.</p>
+        </article>
+        <article class="kq-fr-seo__block">
+          <h3>Flat roofing for every kind of Queens property</h3>
+          <p>From a one-family home in Bayside or Fresh Meadows to an apartment building in Elmhurst or a row of stores in Richmond Hill, every property has its own needs. On apartment buildings and mixed-use buildings, we plan the job around the tenants and businesses inside. On attached homes, we pay close attention to the shared walls, where roofs that run into the house next door tend to leak first. Homeowners, landlords, and property managers all get the same thing: a careful look at the whole roof, a clear explanation of what it needs, and a free estimate before any work starts.</p>
+        </article>
+        <article class="kq-fr-seo__block">
+          <h3>Get a free flat roofing estimate in Queens</h3>
+          <p>Royal Roofing Queens is a licensed and insured roofing contractor serving all of Queens, from Whitestone and Little Neck to Ozone Park and Howard Beach. Whether you need a small flat roof repair, a roof coating, or a complete flat roof replacement, call <a href="tel:+17184894009">(718) 489-4009</a> any time, day or night, or send the form below. We&rsquo;ll look at the roof, explain your options, and give you a free estimate.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 11. Reviews: heading left, Google + Yelp badges right, Trustindex slot with the Google card ===== -->
   <section class="kq-section kq-section--sky kq-reviews" id="reviews" aria-labelledby="kq-fr-reviews-title">
     <div class="kq-container">
@@ -672,7 +695,7 @@
     <div class="kq-container">
       <div class="kq-head kq-head--center">
         <p class="kq-kicker">Good to know</p>
-        <h2 class="kq-title" id="kq-fr-faq-title">Flat Roofing FAQs</h2>
+        <h2 class="kq-title" id="kq-fr-faq-title">Flat Roofing FAQs for Queens Property Owners</h2>
       </div>
       <div class="kq-faqlist" data-accordion>
         <details class="kq-faqlist__item" name="kq-fr-faq"><summary>Which parts of Queens do you cover for flat roofing?<span class="kq-faqlist__icon" aria-hidden="true"></span></summary><div class="kq-faqlist__a"><p>All of Queens. Royal Roofing Queens repairs, replaces, and installs flat roofs for homes and businesses across the borough, from Flushing and Bayside to Jamaica and Howard Beach.</p></div></details>
@@ -702,7 +725,7 @@
           <li><span class="kq-ico"><svg aria-hidden="true"><use href="#kq-i-clock"/></svg></span><div><p class="kq-details__label">Hours</p><p class="kq-details__value">Open 24/7<br>24 hours, 7 days a week</p></div></li>
         </ul>
         <div class="kq-fr-contact__map">
-          <iframe src="https://maps.google.com/maps?q=Royal%20Roofing%20Queens&amp;t=m&amp;z=11&amp;output=embed&amp;iwloc=near" title="Royal Roofing Queens on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe src="https://maps.google.com/maps?q=Royal%20Roofing%20Queens&amp;t=m&amp;z=9&amp;output=embed&amp;iwloc=near" title="Royal Roofing Queens on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
 
@@ -735,7 +758,7 @@
   <div class="kq-container kq-footer__grid">
     <div class="kq-footer__brand">
       <a class="kq-footer__logo" href="index.html" aria-label="Royal Roofing Queens home"><img src="images/kq-logo.png" alt="Royal Roofing Queens" width="449" height="365" loading="lazy"></a>
-      <p class="kq-footer__about">Royal Roofing Queens repairs, replaces, and installs flat and shingle roofs, serving homes and businesses across Queens. Licensed and insured, open 24/7.</p>
+      <p class="kq-footer__about">Royal Roofing Queens installs, repairs, and replaces flat and shingle roofs for homes, apartment buildings, and businesses across Queens. Our licensed and insured team is available 24/7 for emergency repairs and free estimate requests.</p>
       <a class="kq-btn kq-btn--white" href="contact-us.html">Get a Free Estimate</a>
     </div>
 
@@ -758,8 +781,6 @@
         <li><a href="index.html#services">Roof Repair</a></li>
         <li><a href="index.html#services">Roof Replacement</a></li>
         <li><a href="index.html#services">Commercial Roofing</a></li>
-        <li><a href="index.html#services">Emergency Roofing</a></li>
-        <li><a href="index.html#services">Siding</a></li>
       </ul>
     </nav>
 
@@ -773,7 +794,6 @@
       <ul class="kq-footer__socials" aria-label="Royal Roofing Queens on social media">
         <li><a href="https://www.facebook.com/royalroofingqueens/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="kq-footer__solid" aria-hidden="true"><use href="#kq-i-fb"/></svg></a></li>
         <li><a href="https://www.instagram.com/royal_roofing_queens/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#kq-i-ig"/></svg></a></li>
-        <li><a href="https://www.pinterest.com/Royal_roofing_queens_/" target="_blank" rel="noopener" aria-label="Pinterest"><svg class="kq-footer__solid" aria-hidden="true"><use href="#kq-i-pinterest"/></svg></a></li>
         <li><a href="https://x.com/royalroofingq" target="_blank" rel="noopener" aria-label="X"><svg aria-hidden="true"><use href="#kq-i-x"/></svg></a></li>
       </ul>
     </div>
@@ -793,6 +813,6 @@
 </footer>
 <!-- ===== /SHARED: footer ===== -->
 
-<script src="js/kingsqueens.js?v=1" defer></script>
+<script src="js/kingsqueens.js?v=2" defer></script>
 </body>
 </html>

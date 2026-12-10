@@ -2,20 +2,22 @@
    Royal Roofing Queens: homepage only (index.html). Loads after
    css/kingsqueens.css. Sections only the homepage uses:
 
-    1. Hero: drone video behind a navy layer; two-line title, sub-line,
-       buttons, glass rating boxes left; estimate card right
+    1. Hero: job photo behind a light navy layer (wide aerial on desktop,
+       crew photo on phones); two-line title, sub-line, buttons, glass
+       rating boxes left; estimate card right (+ privacy line)
     2. Trust strip: solid royal blue band, four columns
     3. About: copy, key points, three stat boxes, buttons | crew photo on an
        offset blue block
+    4. Bottom contact form: privacy line + Google 5-Stars
    ========================================================================== */
 
 
 /* 1. Hero --------------------------------------------------------------------
    The sister-brand photo hero (two-line title, light-weight sub-line after a
-   short rule, glass rating boxes, estimate card right) with the drone video
-   behind its navy layer. Fills the screen under the sticky header, less a
-   sliver so the trust strip peeks in. At 1440 x 630 the whole card, submit
-   button included, is above the fold. */
+   short rule, glass rating boxes, estimate card right) with a real job photo
+   behind a light navy layer, so the roof stays visible. Fills the screen
+   under the sticky header, less a sliver so the trust strip peeks in. At
+   1440 x 630 the whole card, submit button included, is above the fold. */
 .kq-hero {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; flex-direction: column; justify-content: center;
@@ -23,20 +25,21 @@
   padding-block: clamp(1.25rem, .5rem + 2.5vh, 2.75rem) clamp(2rem, 1.25rem + 2.5vh, 3.25rem);
   background: var(--kq-navy); color: var(--kq-on-dark);
 }
-/* The poster frame doubles as the background, so a browser that holds
-   autoplay back (or a reduced-motion visitor) still sees the roof. */
-.kq-hero__media { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--kq-navy) url("../video/kq-hero-poster.jpg") center / cover no-repeat; }
-.kq-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Navy layer: heavy behind the copy, lighter towards the card, so the white
-   type stays readable over the bright underlayment in the clip. */
+/* Photo: the wide aerial on desktop and tablets, the crew on the roof
+   walkway on phones (<picture> source). */
+.kq-hero__media { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: var(--kq-navy); }
+.kq-hero__media picture { display: contents; }
+.kq-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+/* Navy layer: a little heavier behind the copy, light towards the card, so
+   the white type stays readable and the roof still shows. */
 .kq-hero__scrim {
   position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 26, 61, .5) 0%, rgba(7, 26, 61, 0) 32%),
-    linear-gradient(90deg, rgba(7, 26, 61, .92) 0%, rgba(7, 26, 61, .78) 45%, rgba(7, 26, 61, .42) 100%);
+    linear-gradient(180deg, rgba(7, 26, 61, .35) 0%, rgba(7, 26, 61, 0) 30%),
+    linear-gradient(90deg, rgba(7, 26, 61, .82) 0%, rgba(7, 26, 61, .62) 45%, rgba(7, 26, 61, .3) 100%);
 }
 .kq-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem); gap: clamp(1.5rem, 1rem + 2.4vw, 4rem); align-items: center; }
-.kq-hero__copy { min-width: 0; max-width: 40rem; text-shadow: 0 1px 12px rgba(7, 26, 61, .45); }
+.kq-hero__copy { min-width: 0; max-width: 40rem; text-shadow: 0 1px 3px rgba(7, 26, 61, .55), 0 2px 18px rgba(7, 26, 61, .6); }
 .kq-hero__title { color: #fff; font-size: clamp(2.2rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.04; letter-spacing: -.022em; }
 .kq-hero__sub { display: flex; align-items: center; gap: .9rem; margin-top: .85rem; color: #fff; font-size: clamp(1.15rem, .95rem + .55vw, 1.5rem); font-weight: 300; line-height: 1.25; }
 .kq-hero__sub::before { content: ""; width: 2.75rem; height: 2px; flex: none; background: var(--kq-blue-300); }
@@ -62,6 +65,9 @@
 .kq-quote--hero :focus-visible { outline-color: var(--kq-blue); }
 .kq-quote--hero { position: relative; box-shadow: var(--kq-shadow-float); }
 .kq-quote--hero .kq-quote__title { text-align: center; }
+/* "Your information stays private." under the callback line (contact-page look). */
+.kq-form__private { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: -.55rem; color: var(--kq-text); font-size: .8125rem; font-weight: 500; line-height: 1.3; text-align: center; }
+.kq-form__private svg { width: .8rem; height: .8rem; flex: none; fill: none; stroke: var(--kq-blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Short desktop screens (1440 x 630, 1366 x 650, 1280 x 720): tighter, so
    the whole card stays above the fold. */
@@ -80,6 +86,7 @@
   .kq-quote--hero .kq-field__input { min-height: 2.4rem; padding-block: .4rem; }
   .kq-quote--hero .kq-field__input--area { min-height: 4.25rem; height: 4.25rem; }
   .kq-quote--hero .kq-btn { min-height: 2.75rem; }
+  .kq-quote--hero .kq-form__private { margin-top: -.35rem; }
 }
 @media (max-height: 600px) and (min-width: 60.01rem) { .kq-hero { min-height: 0; } }
 
@@ -90,7 +97,7 @@
 /* Portrait tablets and phones: copy, then the card. */
 @media (max-width: 60rem) {
   .kq-hero { min-height: 0; }
-  .kq-hero__scrim { background: linear-gradient(180deg, rgba(7, 26, 61, .9) 0%, rgba(7, 26, 61, .84) 55%, rgba(7, 26, 61, .92) 100%); }
+  .kq-hero__scrim { background: linear-gradient(180deg, rgba(7, 26, 61, .66) 0%, rgba(7, 26, 61, .55) 50%, rgba(7, 26, 61, .72) 100%); }
   .kq-hero__inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .kq-quote--hero { width: 100%; max-width: 36rem; }
 }
@@ -112,8 +119,7 @@
   .kq-hero__stat { align-items: center; padding: .35rem .4rem; border-left: 1px solid rgba(255, 255, 255, .18); border-top: 3px solid var(--kq-blue-300); text-align: center; }
   .kq-hero__stat strong { font-size: .875rem; }
 }
-/* Reduced motion: no moving video, the poster frame stays. */
-@media (prefers-reduced-motion: reduce) { .kq-hero__video { display: none; } }
+
 
 
 /* 2. Trust strip: solid royal blue band, four columns, thin dividers ------- */
@@ -164,7 +170,7 @@
 .kq-about__frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 @media (max-width: 60rem) {
   .kq-about__inner { grid-template-columns: minmax(0, 1fr); }
-  .kq-about__media { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
+  .kq-about__media { order: -1; min-height: 0; height: clamp(16rem, 62vw, 24rem); }
 }
 @media (max-width: 40rem) {
   .kq-about__points { grid-template-columns: minmax(0, 1fr); }
@@ -172,3 +178,12 @@
   .kq-stats li { padding: .8rem .7rem; }
   .kq-stats li > span { font-size: .75rem; }
 }
+
+
+/* 4. Bottom contact form: privacy line (above) and Google 5-Stars --------- */
+.kq-google5 {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .6rem;
+  margin-top: .1rem; padding-top: .85rem; border-top: 1px solid var(--kq-line); color: var(--kq-navy);
+  font-size: clamp(1.0625rem, .95rem + .35vw, 1.25rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.3;
+}
+.kq-google5__stars { color: var(--kq-star); font-size: .95em; letter-spacing: .08em; }
